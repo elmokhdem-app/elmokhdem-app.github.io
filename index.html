@@ -50,6 +50,20 @@
     /* حقول الإدخال بخط 16 على الأقل حتى لا يقرّب سفاري الصفحة عند الكتابة */
     input, textarea { font-size: max(16px, 1em); }
     /* Cairo مقطوع على العربية واللاتيني فقط: أربعة أوزان 102 كيلوبايت بدل 368، ومستضاف مع الموقع لا من CDN */
+    /* معاينة الصفحة الرئيسية: تحميل الخط المقطوع قبل أول رسم حتى لا يقفز النص */
+  </style>
+  <script>
+    (function () {
+      if (!/[?&]preview=home/.test(location.search)) return;
+      ['400', '600', '700', '800'].forEach(function (w) {
+        var l = document.createElement('link');
+        l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
+        l.href = '/fonts/cairo-' + w + '.woff2';
+        document.head.appendChild(l);
+      });
+    })();
+  </script>
+  <style>
     @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
     @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
     @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
@@ -62,6 +76,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/index-8d150a402f4dc7bc2c008f99e01287e1.js" defer></script>
+  <script src="/_expo/static/js/web/index-11b3a0eb6e1c48a6336db6c37678c02d.js" defer></script>
 </body>
 </html>
