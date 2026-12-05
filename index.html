@@ -40,8 +40,8 @@
     /* ارتفاع الشاشة المرئي فعلاً: على متصفح الجوال يتمدد 100vh تحت شريط العنوان فيختفي آخر زر */
     html, body, #root { background-color: #FFFFFF; height: 100vh; height: 100dvh; }
     html, body { overflow: hidden; overscroll-behavior-y: none; }
-    /* مساحة أخيرة في كل قائمة قابلة للتمرير حتى لا يلتصق الزر الأخير بحافة الشاشة */
-    #root [class*="r-overflow"] { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
+    /* الشاشة القابلة للتمرير تنتهي عند الحافة المرئية نفسها، فلا يبقى زر أسفلها مخفيًا */
+    #root > div { min-height: 0; }
     /* بلا إطار تركيز أسود على الأزرار: التغذية الراجعة تأتي من الضغط نفسه */
     [role="button"]:focus, [role="link"]:focus, div[tabindex]:focus, a:focus, input:focus, textarea:focus { outline: none !important; }
     body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
