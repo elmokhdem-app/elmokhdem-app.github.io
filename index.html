@@ -37,8 +37,11 @@
     <link rel="apple-touch-startup-image" href="/splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
     <link rel="apple-touch-startup-image" href="/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
       <style id="pwa-css">
-    html, body, #root { background-color: #FFFFFF; height: 100%; }
-    html, body { overflow: hidden; }
+    /* ارتفاع الشاشة المرئي فعلاً: على متصفح الجوال يتمدد 100vh تحت شريط العنوان فيختفي آخر زر */
+    html, body, #root { background-color: #FFFFFF; height: 100vh; height: 100dvh; }
+    html, body { overflow: hidden; overscroll-behavior-y: none; }
+    /* مساحة أخيرة في كل قائمة قابلة للتمرير حتى لا يلتصق الزر الأخير بحافة الشاشة */
+    #root [class*="r-overflow"] { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
     /* بلا إطار تركيز أسود على الأزرار: التغذية الراجعة تأتي من الضغط نفسه */
     [role="button"]:focus, [role="link"]:focus, div[tabindex]:focus, a:focus, input:focus, textarea:focus { outline: none !important; }
     body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
