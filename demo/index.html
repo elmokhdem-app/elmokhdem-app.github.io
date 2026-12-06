@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>المخدم — تجربة توضيحية</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#14293A" />
+<link rel="icon" href="../icon-192.png" />
+<style>
+@font-face { font-family: 'Cairo'; font-weight: 400; src: url('../fonts/cairo-400.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Cairo'; font-weight: 600; src: url('../fonts/cairo-600.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Cairo'; font-weight: 700; src: url('../fonts/cairo-700.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Cairo'; font-weight: 800; src: url('../fonts/cairo-800.woff2') format('woff2'); font-display: swap; }
+
+:root {
+  --bg: #FBFAF7;
+  --surface: #FFFFFF;
+  --soft: #F4F4F1;
+  --soft2: #EAEAE5;
+  --text: #14293A;
+  --muted: #5C6B75;
+  --line: #E6E4DE;
+  --primary: #14293A;
+  --ink: #0E1E2B;
+  --accent: #1F6F5C;
+  --accent-soft: #EAF2EF;
+  --warn: #8A5A18;
+  --warn-soft: #F8EFDC;
+  --danger: #9B2C2C;
+  --danger-soft: #FBEDEC;
+  --r-sm: 10px; --r-md: 14px; --r-lg: 18px; --r-xl: 22px; --r-pill: 999px;
+  --shadow: 0 6px 18px rgba(20,41,58,.07);
+  --shadow-lg: 0 10px 28px rgba(20,41,58,.12);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+body {
+  font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+input, select, textarea { font-family: inherit; font-size: 16px; color: var(--text); }
+
+/* شريط التجربة */
+.demo-bar {
+  background: var(--ink); color: #fff; font-size: 13px;
+  padding: 8px 14px calc(8px + env(safe-area-inset-top));
+  display: flex; align-items: center; gap: 10px; justify-content: space-between;
+  position: relative; z-index: 40;
+}
+.demo-bar b { font-weight: 700; }
+.demo-bar .reset {
+  color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: var(--r-pill);
+  padding: 3px 12px; font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.demo-bar .reset:hover { background: rgba(255,255,255,.12); }
+
+/* الترويسة */
+.top {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(251,250,247,.92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+}
+.top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 720px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 17px; letter-spacing: -.2px; }
+.brand .mark {
+  width: 30px; height: 30px; border-radius: 9px; background: var(--ink); color: #fff;
+  display: grid; place-items: center; font-size: 15px; font-weight: 800;
+}
+.role-switch {
+  display: flex; background: var(--soft); border: 1px solid var(--line);
+  border-radius: var(--r-pill); padding: 3px; gap: 2px;
+}
+.role-switch button {
+  padding: 6px 14px; border-radius: var(--r-pill); font-size: 13px; font-weight: 700; color: var(--muted);
+  transition: background .16s ease, color .16s ease;
+}
+.role-switch button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+
+main { max-width: 720px; margin: 0 auto; padding: 16px 14px 40px; }
+h1 { font-size: 22px; font-weight: 800; margin: 4px 0 2px; letter-spacing: -.3px; }
+h2 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+.sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.caption { font-size: 12px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+  box-shadow: var(--shadow); padding: 16px; margin-bottom: 12px;
+}
+.card.tap { cursor: pointer; transition: transform .14s ease, box-shadow .14s ease; }
+.card.tap:hover { transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+.row { display: flex; align-items: center; gap: 10px; }
+.between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.stack > * + * { margin-top: 10px; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: var(--r-pill);
+  background: var(--soft); color: var(--muted); white-space: nowrap;
+}
+.chip.accent { background: var(--accent-soft); color: var(--accent); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.danger { background: var(--danger-soft); color: var(--danger); }
+.chip.demo { background: var(--soft2); color: var(--muted); font-weight: 600; }
+
+.price { font-size: 18px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.price small { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 18px; border-radius: var(--r-md); font-size: 16px; font-weight: 700;
+  background: var(--primary); color: #fff; width: 100%;
+  transition: opacity .16s ease, transform .14s ease;
+}
+.btn:hover { opacity: .93; }
+.btn:active { transform: scale(.995); }
+.btn.ghost { background: var(--surface); color: var(--primary); border: 1px solid var(--line); }
+.btn.soft { background: var(--soft); color: var(--primary); }
+.btn.accent { background: var(--accent); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.sm { padding: 9px 14px; font-size: 14px; width: auto; border-radius: var(--r-sm); }
+
+.field { display: block; margin-bottom: 12px; }
+.field span { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--muted); }
+.field input, .field select {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md);
+  background: var(--surface); outline: none;
+}
+.field input:focus, .field select:focus { border-color: var(--primary); }
+
+.kv { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+.kv:last-child { border-bottom: 0; }
+.kv b { font-weight: 700; }
+.kv.total { border-top: 1px solid var(--line); border-bottom: 0; margin-top: 4px; padding-top: 10px; font-size: 15px; }
+
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--soft2); color: var(--primary);
+  display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: 0 0 auto;
+}
+.banner {
+  border-radius: var(--r-md); padding: 12px 14px; font-size: 14px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.banner.warn { background: var(--warn-soft); color: var(--warn); }
+.banner.neutral { background: var(--soft); color: var(--text); font-weight: 600; }
+
+.chat { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+.msg { max-width: 82%; padding: 9px 13px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; }
+.msg.them { background: var(--soft); align-self: flex-start; border-bottom-right-radius: 5px; }
+.msg.me { background: var(--primary); color: #fff; align-self: flex-end; border-bottom-left-radius: 5px; }
+.msg .who { display: block; font-size: 11px; opacity: .7; margin-bottom: 2px; font-weight: 700; }
+.quick { display: flex; gap: 8px; flex-wrap: wrap; }
+.quick button { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-pill); padding: 7px 13px; font-size: 13px; font-weight: 600; }
+.quick button:hover { background: var(--soft); }
+
+.stars { display: flex; gap: 6px; font-size: 26px; color: var(--soft2); }
+.stars button { font-size: 26px; line-height: 1; color: var(--soft2); }
+.stars button.on { color: #C9932B; }
+
+.steps { display: flex; gap: 6px; margin: 2px 0 14px; }
+.steps i { height: 4px; border-radius: 2px; background: var(--soft2); flex: 1; }
+.steps i.on { background: var(--accent); }
+
+.footer-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 22px; line-height: 1.8; }
+.back { font-size: 14px; font-weight: 700; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; margin-bottom: 10px; }
+.back:hover { color: var(--text); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .split { grid-template-columns: 1fr; } .role-switch button { padding: 6px 10px; font-size: 12.5px; } }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px; }
+.tile .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+.tile .v { font-size: 17px; font-weight: 800; }
+.toast {
+  position: fixed; inset-inline: 0; bottom: 18px; margin: 0 auto; width: max-content; max-width: 90%;
+  background: var(--ink); color: #fff; padding: 10px 18px; border-radius: var(--r-pill);
+  font-size: 14px; font-weight: 600; box-shadow: var(--shadow-lg); z-index: 60;
+  opacity: 0; transform: translateY(8px); transition: opacity .18s ease, transform .18s ease; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div class="demo-bar">
+  <span><b>تجربة توضيحية</b> — بيانات وهمية، بلا تسجيل وبلا دفع</span>
+  <button class="reset" id="reset">ابدأ من جديد</button>
+</div>
+
+<div class="top">
+  <div class="top-row">
+    <div class="brand"><span class="mark">م</span> المخدم</div>
+    <div class="role-switch" role="group" aria-label="تبديل الدور">
+      <button id="as-worker" aria-pressed="true">كعامل</button>
+      <button id="as-owner" aria-pressed="false">كصاحب طلب</button>
+    </div>
+  </div>
+</div>
+
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ===== بيانات التجربة: كلها محلية في هذه الصفحة، لا يوجد أي اتصال بالخادم =====
+  var DEMO_OWNER = { name: 'منى حسن', area: 'مدينة نصر، القاهرة', verified: true, rating: 4.8, ratings: 12, done: 9, phone: '0100 000 0000' };
+  var DEMO_WORKER = { name: 'إكرام عبد الله', area: 'مدينة نصر، القاهرة', verified: true, rating: 4.9, ratings: 27, done: 27, wallet: 150 };
+  var COMMISSION_PERCENT = 10; // من الأجر فقط، والمواد بلا عمولة
+
+  var fresh = function () {
+    return {
+      role: 'worker',
+      screen: 'list',
+      jobId: 'j1',
+      chat: [],
+      rating: 0,
+      rated: false,
+      ownerWallet: 1200,
+      workerWallet: DEMO_WORKER.wallet,
+      jobs: [
+        {
+          id: 'j1', title: 'تنظيف شقة ٣ غرف', area: 'مدينة نصر، القاهرة', mine: true, step: 'open',
+          desc: 'شقة ٣ غرف وحمامين ومطبخ، محتاجة تنظيف شامل قبل العيد. الأدوات موجودة في الشقة.',
+          materials: 100, labour: 420, when: 'غدا الصبح ١٠ ص',
+          owner: DEMO_OWNER,
+          worker: DEMO_WORKER
+        },
+        {
+          id: 'j2', title: 'تركيب ستائر ومطبخ', area: 'المعادي، القاهرة', mine: false, step: 'open',
+          desc: 'تركيب ٤ ستائر ومطبخ صغير. الشقة جاهزة والمقاسات مكتوبة.',
+          materials: 0, labour: 350, when: 'السبت ١٢ ظ',
+          owner: { name: 'أحمد سعيد', area: 'المعادي، القاهرة', verified: false, rating: 4.5, ratings: 4, done: 2, phone: '0111 000 0000' },
+          worker: null
+        }
+      ]
+    };
+  };
+
+  var S = fresh();
+  var app = document.getElementById('app');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function money(n) { return Number(n || 0).toLocaleString('ar-EG-u-nu-latn') + ' ج.م'; }
+  function job() { return S.jobs.filter(function (j) { return j.id === S.jobId; })[0] || S.jobs[0]; }
+  function commission(j) { return Math.round((j.labour || 0) * COMMISSION_PERCENT / 100); }
+  function total(j) { return (j.materials || 0) + (j.labour || 0); }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+  function go(screen, jobId) {
+    S.screen = screen;
+    if (jobId) S.jobId = jobId;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ===== شاشات =====
+  function screenList() {
+    var openJobs = S.jobs.filter(function (j) { return S.role === 'worker' ? true : j.mine; });
+    var cards = openJobs.map(function (j) {
+      var status = '';
+      if (j.mine && j.step === 'applied' && S.role === 'worker') status = '<span class="chip warn">في انتظار صاحب الطلب</span>';
+      if (j.mine && j.step === 'accepted') status = '<span class="chip accent">مُسندة إليك</span>';
+      if (j.mine && j.step === 'workerDone') status = '<span class="chip warn">بانتظار التأكيد</span>';
+      if (j.mine && j.step === 'completed') status = '<span class="chip accent">مكتملة</span>';
+      return '' +
+        '<div class="card tap" data-job="' + j.id + '">' +
+          '<div class="between" style="align-items:flex-start">' +
+            '<div>' +
+              '<div style="font-weight:800;font-size:16px;margin-bottom:2px">' + j.title + '</div>' +
+              '<div class="small muted">' + j.area + ' · ' + j.when + '</div>' +
+            '</div>' +
+            '<div class="price">' + money(total(j)) + '<br><small>مواد ' + money(j.materials) + '</small></div>' +
+          '</div>' +
+          '<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:6px">' +
+            (j.owner.verified ? '<span class="chip accent">صاحب طلب موثّق</span>' : '<span class="chip">لم يوثّق بعد</span>') +
+            '<span class="chip">★ ' + j.owner.rating + ' (' + j.owner.ratings + ')</span>' +
+            status +
+          '</div>' +
+        '</div>';
+    }).join('');
+
+    return '' +
+      '<h1>' + (S.role === 'worker' ? 'طلبات قريبة منك' : 'طلباتي') + '</h1>' +
+      '<p class="sub">' + (S.role === 'worker'
+        ? 'اختر طلبا وقدّم عليه، ثم بدّل لصاحب الطلب من الأعلى لقبوله ومتابعة الشغل.'
+        : 'انشر طلبا جديدا أو تابع الطلب المنشور، اقبل متقدمة، وتابع الشغل حتى الدفع.') + '</p>' +
+      (S.role === 'owner'
+        ? '<button class="btn" id="new-job" style="margin-bottom:14px">+ انشر طلبا جديدا</button>'
+        : '') +
+      cards +
+      '<p class="footer-note">' +
+        (S.role === 'worker'
+          ? 'محفظتك في التجربة: ' + money(S.workerWallet) + ' — الرصيد لازم يكون أكبر من صفر قبل التقديم.'
+          : 'محفظتك في التجربة: ' + money(S.ownerWallet) + ' — الدفع من المحفظة عند تأكيد الإنهاء.') +
+      '</p>';
+  }
+
+  function priceBlock(j) {
+    return '' +
+      '<div class="card stack">' +
+        '<div class="kv"><span>المواد</span><b>' + money(j.materials) + '</b></div>' +
+        '<div class="kv"><span>الأجر</span><b>' + money(j.labour) + '</b></div>' +
+        '<div class="kv total"><span>الإجمالي المتفق عليه</span><b>' + money(total(j)) + '</b></div>' +
+        '<div class="caption muted">العمولة تُحسب على الأجر فقط: ' + COMMISSION_PERCENT + '% = ' + money(commission(j)) + '</div>' +
+      '</div>';
+  }
+
+  function ownerCard(o) {
+    return '' +
+      '<div class="card">' +
+        '<div class="row">' +
+          '<div class="avatar">' + o.name.charAt(0) + '</div>' +
+          '<div style="flex:1">' +
+            '<div style="font-weight:800">' + o.name + ' <span class="chip demo">تجريبي</span></div>' +
+            '<div class="small muted">' + o.area + '</div>' +
+          '</div>' +
+          (o.verified ? '<span class="chip accent">موثّق</span>' : '<span class="chip">غير موثّق</span>') +
+        '</div>' +
+        '<div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap">' +
+          '<span class="chip">★ ' + o.rating + ' من ' + o.ratings + ' تقييم</span>' +
+          '<span class="chip">' + o.done + ' طلب مكتمل</span>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function workerCard(w) {
+    return '' +
+      '<div class="card">' +
+        '<div class="row">' +
+          '<div class="avatar">' + w.name.charAt(0) + '</div>' +
+          '<div style="flex:1">' +
+            '<div style="font-weight:800">' + w.name + ' <span class="chip demo">تجريبي</span></div>' +
+            '<div class="small muted">' + w.area + ' · محفظة ' + money(w.wallet) + '</div>' +
+          '</div>' +
+          '<span class="chip accent">★ ' + w.rating + '</span>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function screenJob() {
+    var j = job();
+    var isWorkerSide = S.role === 'worker';
+    var body = '';
+
+    if (isWorkerSide) {
+      body += '<h1>' + j.title + '</h1>';
+      body += '<p class="sub">' + j.area + ' · ' + j.when + '</p>';
+      body += '<div class="card"><div class="small muted">الوصف</div><div style="margin-top:4px">' + j.desc + '</div></div>';
+      body += priceBlock(j);
+      body += ownerCard(j.owner);
+
+      if (!j.mine) {
+        body += '<div class="banner neutral">ده طلب من صاحب بيت تاني. في التجربة بنمشي على الطلب الأول المربوط بالقصة كاملة.</div>';
+        body += '<button class="btn ghost" style="margin-top:12px" id="pick-main">روح للطلب التجريبي الكامل</button>';
+      } else if (job().step === 'open') {
+        body += '<button class="btn" id="apply">قدّم على الطلب</button>';
+        body += '<p class="caption muted" style="text-align:center;margin-top:8px">التقديم في التجربة لا يرسل أي شيء ولا يحتاج تسجيل.</p>';
+      } else if (job().step === 'applied') {
+        body += '<div class="banner warn">تم التقديم — بانتظار صاحب الطلب.</div>';
+        body += '<button class="btn ghost" style="margin-top:12px" id="switch-owner">بدّل لصاحب الطلب واقبل المتقدمة</button>';
+      } else if (job().step === 'accepted' || job().step === 'workerDone') {
+        body += '<div class="banner">تم قبولك على الطلب بسعر ' + money(total(j)) + '.</div>';
+        body += '<div class="split" style="margin-top:12px">' +
+          '<button class="btn ghost" id="open-chat">المحادثة</button>' +
+          (job().step === 'accepted'
+            ? '<button class="btn accent" id="finish">أنهيت العمل</button>'
+            : '<button class="btn" disabled>بانتظار تأكيد صاحب الطلب</button>') +
+        '</div>';
+      } else if (job().step === 'completed') {
+        body += '<div class="banner">الطلب اكتمل. صافي اللي وصلك: ' + money(j.labour - commission(j)) + ' بعد خصم عمولة ' + money(commission(j)) + '.</div>';
+        body += '<div class="split" style="margin-top:12px">' +
+          '<button class="btn ghost" id="open-chat">المحادثة</button>' +
+          '<button class="btn soft" id="open-wallet">المحفظة</button>' +
+        '</div>';
+      }
+    } else {
+      body += '<h1>' + j.title + '</h1>';
+      body += '<p class="sub">' + j.area + ' · ' + j.when + '</p>';
+      body += priceBlock(j);
+
+      if (job().step === 'open') {
+        body += '<h2 style="margin-top:6px">المتقدمون</h2>';
+        body += '<div class="card">' +
+          '<div class="row">' +
+            '<div class="avatar">' + j.worker.name.charAt(0) + '</div>' +
+            '<div style="flex:1">' +
+              '<div style="font-weight:800">' + j.worker.name + ' <span class="chip demo">تجريبي</span></div>' +
+              '<div class="small muted">★ ' + j.worker.rating + ' · ' + j.worker.done + ' شغلانة مكتملة · نفس المنطقة</div>' +
+            '</div>' +
+          '</div>' +
+          '<button class="btn" style="margin-top:12px" id="accept">اقبل وحدد السعر ' + money(total(j)) + '</button>' +
+        '</div>';
+      } else if (job().step === 'applied') {
+        body += '<div class="banner warn">فيه متقدمة بانتظار قرارك.</div>';
+        body += '<div class="card" style="margin-top:12px"><div class="row">' +
+          '<div class="avatar">' + j.worker.name.charAt(0) + '</div>' +
+          '<div style="flex:1"><div style="font-weight:800">' + j.worker.name + '</div>' +
+          '<div class="small muted">★ ' + j.worker.rating + ' · ' + j.worker.done + ' شغلانة</div></div></div>' +
+          '<button class="btn" style="margin-top:12px" id="accept">اقبل وحدد السعر ' + money(total(j)) + '</button></div>';
+      } else if (job().step === 'accepted' || job().step === 'workerDone') {
+        body += workerCard(j.worker);
+        body += '<div class="banner">' + (job().step === 'accepted' ? 'الشغل مُسند لها بالسعر المتفق عليه.' : 'قالت إنها خلصت الشغل — راجع وأكد.') + '</div>';
+        body += '<div class="split" style="margin-top:12px">' +
+          '<button class="btn ghost" id="open-chat">المحادثة</button>' +
+          (job().step === 'workerDone'
+            ? '<button class="btn accent" id="complete">أكد الإنهاء وادفع</button>'
+            : '<button class="btn" disabled>بانتظار إنهاء العامل</button>') +
+        '</div>' +
+        (job().step === 'accepted'
+          ? '<button class="btn ghost" style="margin-top:10px" id="switch-worker">بدّل لكعامل وأعلن إنهاء الشغل</button>'
+          : '');
+      } else if (job().step === 'completed') {
+        body += '<div class="banner">تم الدفع وتقييم العامل. شكرا.</div>';
+        body += '<div class="split" style="margin-top:12px">' +
+          '<button class="btn ghost" id="open-chat">المحادثة</button>' +
+          '<button class="btn soft" id="open-receipt">ملخص العملية</button>' +
+        '</div>';
+      }
+    }
+
+    return '<button class="back" id="back">→ رجوع</button>' + body;
+  }
+
+  function screenChat() {
+    var j = job();
+    var other = S.role === 'worker' ? j.owner.name : (j.worker ? j.worker.name : 'العامل');
+    var msgs = S.chat.map(function (m) {
+      var mine = m.from === S.role;
+      return '<div class="msg ' + (mine ? 'me' : 'them') + '">' +
+        (mine ? '' : '<span class="who">' + other + '</span>') + m.text + '</div>';
+    }).join('');
+    if (!S.chat.length) msgs = '<div class="banner neutral">مفيش رسائل بعد. جرّب واحدة من الردود السريعة تحت.</div>';
+
+    var quick = S.role === 'worker'
+      ? ['أنا جاهزة، أبدأ إمتى؟', 'وصلت المكان', 'خلصت الشغل، تحت أمرك']
+      : ['تمام، ابدأي بكرة ١٠ الصبح', 'الشقة مفتوحة، الاستلام من البواب', 'تم، شكرا على الشغل'];
+
+    return '' +
+      '<button class="back" id="back">→ رجوع</button>' +
+      '<h1>المحادثة</h1>' +
+      '<p class="sub">مع ' + other + ' — محادثة تجريبية محلية، مفيش رسالة بتخرج من الصفحة.</p>' +
+      '<div class="chat">' + msgs + '</div>' +
+      '<div class="quick">' + quick.map(function (q) { return '<button data-say="' + q + '">' + q + '</button>'; }).join('') + '</div>' +
+      '<p class="caption muted" style="margin-top:14px">الردود بتوصل من الطرف التاني بعد لحظة، زي التطبيق الحقيقي.</p>';
+  }
+
+  function screenWallet() {
+    var j = job();
+    var net = j.labour - commission(j);
+    var rows = job().step === 'completed'
+      ? '<div class="kv"><span>استلام أجر طلب «' + j.title + '»</span><b style="color:var(--accent)">+' + money(net) + '</b></div>' +
+        '<div class="kv"><span>عمولة المنصة (خصم من الأجر)</span><b>' + money(commission(j)) + '</b></div>'
+      : '<div class="kv"><span>لا توجد حركات بعد</span><b>—</b></div>';
+    return '' +
+      '<button class="back" id="back">→ رجوع</button>' +
+      '<h1>المحفظة</h1>' +
+      '<p class="sub">محفظة تجريبية — الأرقام وهمية.</p>' +
+      '<div class="card" style="text-align:center">' +
+        '<div class="small muted">الرصيد الحالي</div>' +
+        '<div style="font-size:30px;font-weight:800;color:var(--accent)">' + money(S.workerWallet) + '</div>' +
+      '</div>' +
+      '<div class="card stack">' + rows + '</div>' +
+      '<div class="banner neutral">القاعدة: العامل لازم يكون رصيده أكبر من صفر قبل التقديم. صاحب الطلب مالوش محفظة في التطبيق — بيدفع عند تأكيد الإنهاء.</div>';
+  }
+
+  function screenReceipt() {
+    var j = job();
+    var c = commission(j);
+    return '' +
+      '<button class="back" id="back">→ رجوع</button>' +
+      '<h1>ملخص العملية</h1>' +
+      '<p class="sub">الطلب اكتمل واتدفع في التجربة.</p>' +
+      '<div class="card stack">' +
+        '<div class="kv"><span>الطلب</span><b>' + j.title + '</b></div>' +
+        '<div class="kv"><span>العامل</span><b>' + j.worker.name + '</b></div>' +
+        '<div class="kv"><span>المواد</span><b>' + money(j.materials) + '</b></div>' +
+        '<div class="kv"><span>الأجر</span><b>' + money(j.labour) + '</b></div>' +
+        '<div class="kv"><span>عمولة المنصة (' + COMMISSION_PERCENT + '% من الأجر)</span><b>' + money(c) + '</b></div>' +
+        '<div class="kv total"><span>الإجمالي المدفوع من صاحب الطلب</span><b>' + money(total(j)) + '</b></div>' +
+        '<div class="kv"><span>صافي العامل</span><b style="color:var(--accent)">' + money(j.labour - c) + '</b></div>' +
+      '</div>' +
+      '<div class="split">' +
+        '<div class="tile"><div class="k">محفظة صاحب الطلب قبل</div><div class="v">' + money(S.ownerWalletBefore) + '</div></div>' +
+        '<div class="tile"><div class="k">بعد</div><div class="v">' + money(S.ownerWallet) + '</div></div>' +
+      '</div>';
+  }
+
+  function screenNewJob() {
+    return '' +
+      '<button class="back" id="back">→ رجوع</button>' +
+      '<h1>انشر طلبا</h1>' +
+      '<p class="sub">اكتب الطلب وسعره، وهيظهر في قائمتك على طول. تجربة محلية بالكامل.</p>' +
+      '<div class="card">' +
+        '<label class="field"><span>عنوان الطلب</span><input id="f-title" placeholder="مثال: تنظيف شقة غرفتين" value="تنظيف شقة غرفتين" /></label>' +
+        '<label class="field"><span>المنطقة</span><input id="f-area" value="مدينة نصر، القاهرة" /></label>' +
+        '<label class="field"><span>قيمة المواد (ج.م)</span><input id="f-mat" type="number" min="0" value="0" /></label>' +
+        '<label class="field"><span>الأجر (ج.م)</span><input id="f-lab" type="number" min="50" value="300" /></label>' +
+        '<button class="btn" id="publish">انشر الطلب</button>' +
+        '<p class="caption muted" style="margin:10px 0 0">في التجربة بنضيف متقدمة جاهزة على طول، عشان تكمل القصة من غير انتظار.</p>' +
+      '</div>';
+  }
+
+  // ===== الرسم =====
+  function render() {
+    var html = '';
+    if (S.screen === 'list') html = screenList();
+    else if (S.screen === 'job') html = screenJob();
+    else if (S.screen === 'chat') html = screenChat();
+    else if (S.screen === 'wallet') html = screenWallet();
+    else if (S.screen === 'receipt') html = screenReceipt();
+    else if (S.screen === 'newjob') html = screenNewJob();
+    app.innerHTML = html;
+
+    document.getElementById('as-worker').setAttribute('aria-pressed', String(S.role === 'worker'));
+    document.getElementById('as-owner').setAttribute('aria-pressed', String(S.role === 'owner'));
+    wire();
+  }
+
+  function wire() {
+    var q = function (sel) { return app.querySelector(sel); };
+
+    var b = q('#back'); if (b) b.onclick = function () { go('list'); };
+
+    app.querySelectorAll('[data-job]').forEach(function (el) {
+      el.onclick = function () { go('job', el.getAttribute('data-job')); };
+    });
+
+    var pick = q('#pick-main'); if (pick) pick.onclick = function () { go('job', 'j1'); };
+
+    var apply = q('#apply'); if (apply) apply.onclick = function () {
+      if (S.workerWallet <= 0) { toast('المحفظة لازم يكون فيها رصيد قبل التقديم'); return; }
+      job().step = 'applied';
+      S.chat = [
+        { from: 'worker', text: 'السلام عليكم، أنا جاهزة للطلب النهاردة.' },
+        { from: 'owner', text: 'وعليكم السلام، تمام. ابعتيني وقت ما توصلي.' }
+      ];
+      toast('تم التقديم');
+      render();
+    };
+
+    var sw = q('#switch-owner'); if (sw) sw.onclick = function () { setRole('owner'); go('job'); };
+    var swk = q('#switch-worker'); if (swk) swk.onclick = function () { setRole('worker'); go('job'); };
+
+    var accept = q('#accept'); if (accept) accept.onclick = function () {
+      job().step = 'accepted';
+      toast('تم القبول وإسناد الطلب');
+      render();
+    };
+
+    var openChat = q('#open-chat'); if (openChat) openChat.onclick = function () { go('chat'); };
+    var openWallet = q('#open-wallet'); if (openWallet) openWallet.onclick = function () { go('wallet'); };
+    var openReceipt = q('#open-receipt'); if (openReceipt) openReceipt.onclick = function () { go('receipt'); };
+
+    var finish = q('#finish'); if (finish) finish.onclick = function () {
+      job().step = 'workerDone';
+      S.chat.push({ from: 'worker', text: 'خلصت الشغل، تحت أمرك في أي ملاحظة.' });
+      toast('تم إبلاغ صاحب الطلب');
+      render();
+    };
+
+    var complete = q('#complete'); if (complete) complete.onclick = function () {
+      var j = job();
+      S.ownerWalletBefore = S.ownerWallet;
+      S.ownerWallet -= total(j);
+      S.workerWallet += j.labour - commission(j);
+      job().step = 'completed';
+      S.chat.push({ from: 'owner', text: 'تم، شكرا على الشغل. قيّمتك ٥ نجوم.' });
+      toast('تم الدفع وتقييم العامل');
+      go('receipt');
+    };
+
+    var nj = q('#new-job'); if (nj) nj.onclick = function () { go('newjob'); };
+
+    var publish = q('#publish'); if (publish) publish.onclick = function () {
+      var title = document.getElementById('f-title').value.trim() || 'طلب جديد';
+      var area = document.getElementById('f-area').value.trim() || 'القاهرة';
+      var mat = Math.max(0, parseInt(document.getElementById('f-mat').value, 10) || 0);
+      var lab = Math.max(0, parseInt(document.getElementById('f-lab').value, 10) || 0);
+      var id = 'j' + (S.jobs.length + 1);
+      S.jobs.unshift({
+        id: id, title: title, area: area, mine: true, step: 'open',
+        desc: 'طلب منشور في التجربة. التفاصيل زي ما كتبتها.',
+        materials: mat, labour: lab, when: 'بكرة ١٠ ص',
+        owner: DEMO_OWNER, worker: DEMO_WORKER
+      });
+      S.jobId = id; job().step = 'applied';
+      toast('تم نشر الطلب');
+      go('job');
+    };
+
+    app.querySelectorAll('[data-say]').forEach(function (el) {
+      el.onclick = function () {
+        var text = el.getAttribute('data-say');
+        S.chat.push({ from: S.role, text: text });
+        render();
+        setTimeout(function () {
+          var reply = S.role === 'worker' ? 'تمام، مستنيينك.' : 'حاضر، تمام.';
+          S.chat.push({ from: S.role === 'worker' ? 'owner' : 'worker', text: reply });
+          if (S.screen === 'chat') render();
+        }, 700);
+      };
+    });
+  }
+
+  function setRole(role) {
+    S.role = role;
+    if (S.screen === 'list' || S.screen === 'job') { /* نفس الطلب من الجهة التانية */ }
+    render();
+  }
+
+  document.getElementById('as-worker').onclick = function () { setRole('worker'); };
+  document.getElementById('as-owner').onclick = function () { setRole('owner'); };
+  document.getElementById('reset').onclick = function () { S = fresh(); render(); toast('ابدأنا من جديد'); };
+
+  render();
+})();
+</script>
+</body>
+</html>
