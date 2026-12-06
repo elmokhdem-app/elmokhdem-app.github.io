@@ -23,9 +23,10 @@ self.addEventListener('fetch', (e) => {
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(SHELL).then((c) => c.put('/index.html', copy));
-        return res;
+        // لا نخزن إلا صفحة سليمة: مسار غير موجود يعود بصفحة 404 فلا تصلح كهيكل للتطبيق
+        if (res && res.ok) { const copy = res.clone(); caches.open(SHELL).then((c) => c.put('/index.html', copy)); return res; }
+        // مسار غير موجود على الصفحات الثابتة: نعرض هيكل التطبيق ونترك العنوان كما هو
+        return caches.match('/index.html').then((r) => r || res);
       }).catch(() => caches.match('/index.html').then((r) => r || caches.match('/offline.html')))
     );
     return;
