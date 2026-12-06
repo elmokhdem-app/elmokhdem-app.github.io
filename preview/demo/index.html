@@ -137,7 +137,7 @@ h2 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
 
 .kv { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
 .kv:last-child { border-bottom: 0; }
-.kv b { font-weight: 700; }
+.kv b { font-weight: 700; white-space: nowrap; }
 .kv.total { border-top: 1px solid var(--line); border-bottom: 0; margin-top: 4px; padding-top: 10px; font-size: 15px; }
 
 .avatar {
@@ -459,7 +459,7 @@ h2 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
   function screenWallet() {
     var j = job();
     var rows = job().step === 'completed'
-      ? '<div class="kv"><span>عمولة طلب «' + j.title + '» (' + COMMISSION_PERCENT + '% من الأجر)</span><b style="color:var(--danger)">-' + money(commission(j)) + '</b></div>' +
+      ? '<div class="kv"><span>خصم عمولة طلب «' + j.title + '»</span><b style="color:var(--danger)">' + money(commission(j)) + '</b></div>' +
         '<div class="kv"><span>الرصيد بعد الخصم</span><b>' + money(S.workerWallet) + '</b></div>'
       : '<div class="kv"><span>لا توجد حركات بعد</span><b>—</b></div>';
     return '' +
@@ -487,14 +487,11 @@ h2 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
         '<div class="kv"><span>المواد</span><b>' + money(j.materials) + '</b></div>' +
         '<div class="kv"><span>الأجر</span><b>' + money(j.labour) + '</b></div>' +
         '<div class="kv total"><span>استلمتها العاملة من صاحب الطلب</span><b>' + money(total(j)) + '</b></div>' +
-        '<div class="kv"><span>عمولة المنصة (' + COMMISSION_PERCENT + '% من الأجر)</span><b style="color:var(--danger)">-' + money(c) + '</b></div>' +
+        '<div class="kv"><span>خصم عمولة المنصة (' + COMMISSION_PERCENT + '% من الأجر)</span><b style="color:var(--danger)">' + money(c) + '</b></div>' +
         '<div class="kv"><span>صافي العامل بعد العمولة</span><b style="color:var(--accent)">' + money(total(j) - c) + '</b></div>' +
         '<div class="kv"><span>محفظة العاملة (خصم العمولة)</span><b>' + money(S.workerWalletBefore) + ' ← ' + money(S.workerWallet) + '</b></div>' +
       '</div>' +
-      '<div class="split">' +
-        '<div class="tile"><div class="k">محفظة صاحب الطلب قبل</div><div class="v">' + money(S.ownerWalletBefore) + '</div></div>' +
-        '<div class="tile"><div class="k">بعد</div><div class="v">' + money(S.ownerWallet) + '</div></div>' +
-      '</div>';
+      '<div class="card"><div class="kv"><span>محفظة صاحب الطلب</span><b>' + money(S.ownerWalletBefore) + ' ← ' + money(S.ownerWallet) + '</b></div></div>';
   }
 
   function screenNewJob() {
