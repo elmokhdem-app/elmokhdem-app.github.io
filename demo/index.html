@@ -56,6 +56,8 @@ input, select, textarea { font-family: inherit; font-size: 16px; color: var(--te
   padding: 3px 12px; font-size: 12px; font-weight: 600; white-space: nowrap;
 }
 .demo-bar .reset:hover { background: rgba(255,255,255,.12); }
+.demo-bar .short { display: none; }
+@media (max-width: 520px) { .demo-bar .long { display: none; } .demo-bar .short { display: inline; } }
 
 /* الترويسة */
 .top {
@@ -185,7 +187,7 @@ h2 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
 </head>
 <body>
 <div class="demo-bar">
-  <span><b>تجربة توضيحية</b> — بيانات وهمية، بلا تسجيل وبلا دفع</span>
+  <span><b>تجربة توضيحية</b><span class="long"> — بيانات وهمية، بلا تسجيل وبلا دفع</span><span class="short"> — بيانات وهمية</span></span>
   <button class="reset" id="reset">ابدأ من جديد</button>
 </div>
 
@@ -221,6 +223,7 @@ h2 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
       rated: false,
       ownerWallet: 1200,
       workerWallet: DEMO_WORKER.wallet,
+      workerWalletBefore: DEMO_WORKER.wallet,
       jobs: [
         {
           id: 'j1', title: 'تنظيف شقة ٣ غرف', area: 'مدينة نصر، القاهرة', mine: true, step: 'open',
@@ -376,7 +379,7 @@ h2 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
             : '<button class="btn" disabled>بانتظار تأكيد صاحب الطلب</button>') +
         '</div>';
       } else if (job().step === 'completed') {
-        body += '<div class="banner">الطلب اكتمل. صافي اللي وصلك: ' + money(j.labour - commission(j)) + ' بعد خصم عمولة ' + money(commission(j)) + '.</div>';
+        body += '<div class="banner">الطلب اكتمل. صاحب الطلب دفع لك ' + money(total(j)) + '، والمنصة خصمت ' + money(commission(j)) + ' عمولة من محفظتك.</div>';
         body += '<div class="split" style="margin-top:12px">' +
           '<button class="btn ghost" id="open-chat">المحادثة</button>' +
           '<button class="btn soft" id="open-wallet">المحفظة</button>' +
@@ -455,10 +458,9 @@ h2 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
 
   function screenWallet() {
     var j = job();
-    var net = j.labour - commission(j);
     var rows = job().step === 'completed'
-      ? '<div class="kv"><span>استلام أجر طلب «' + j.title + '»</span><b style="color:var(--accent)">+' + money(net) + '</b></div>' +
-        '<div class="kv"><span>عمولة المنصة (خصم من الأجر)</span><b>' + money(commission(j)) + '</b></div>'
+      ? '<div class="kv"><span>عمولة طلب «' + j.title + '» (' + COMMISSION_PERCENT + '% من الأجر)</span><b style="color:var(--danger)">-' + money(commission(j)) + '</b></div>' +
+        '<div class="kv"><span>الرصيد بعد الخصم</span><b>' + money(S.workerWallet) + '</b></div>'
       : '<div class="kv"><span>لا توجد حركات بعد</span><b>—</b></div>';
     return '' +
       '<button class="back" id="back">→ رجوع</button>' +
@@ -469,7 +471,7 @@ h2 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
         '<div style="font-size:30px;font-weight:800;color:var(--accent)">' + money(S.workerWallet) + '</div>' +
       '</div>' +
       '<div class="card stack">' + rows + '</div>' +
-      '<div class="banner neutral">القاعدة: العامل لازم يكون رصيده أكبر من صفر قبل التقديم. صاحب الطلب مالوش محفظة في التطبيق — بيدفع عند تأكيد الإنهاء.</div>';
+      '<div class="banner neutral">القاعدة: المحفظة رصيد مسبق للعمولة. الرصيد لازم يكون أكبر من صفر قبل التقديم، وعند إتمام الطلب تُخصم العمولة من المحفظة. صاحب الطلب بيدفع للعامل مباشرة.</div>';
   }
 
   function screenReceipt() {
@@ -484,9 +486,10 @@ h2 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
         '<div class="kv"><span>العامل</span><b>' + j.worker.name + '</b></div>' +
         '<div class="kv"><span>المواد</span><b>' + money(j.materials) + '</b></div>' +
         '<div class="kv"><span>الأجر</span><b>' + money(j.labour) + '</b></div>' +
-        '<div class="kv"><span>عمولة المنصة (' + COMMISSION_PERCENT + '% من الأجر)</span><b>' + money(c) + '</b></div>' +
-        '<div class="kv total"><span>الإجمالي المدفوع من صاحب الطلب</span><b>' + money(total(j)) + '</b></div>' +
-        '<div class="kv"><span>صافي العامل</span><b style="color:var(--accent)">' + money(j.labour - c) + '</b></div>' +
+        '<div class="kv total"><span>استلمتها العاملة من صاحب الطلب</span><b>' + money(total(j)) + '</b></div>' +
+        '<div class="kv"><span>عمولة المنصة (' + COMMISSION_PERCENT + '% من الأجر)</span><b style="color:var(--danger)">-' + money(c) + '</b></div>' +
+        '<div class="kv"><span>صافي العامل بعد العمولة</span><b style="color:var(--accent)">' + money(total(j) - c) + '</b></div>' +
+        '<div class="kv"><span>محفظة العاملة (خصم العمولة)</span><b>' + money(S.workerWalletBefore) + ' ← ' + money(S.workerWallet) + '</b></div>' +
       '</div>' +
       '<div class="split">' +
         '<div class="tile"><div class="k">محفظة صاحب الطلب قبل</div><div class="v">' + money(S.ownerWalletBefore) + '</div></div>' +
@@ -571,7 +574,8 @@ h2 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
       var j = job();
       S.ownerWalletBefore = S.ownerWallet;
       S.ownerWallet -= total(j);
-      S.workerWallet += j.labour - commission(j);
+      S.workerWalletBefore = S.workerWallet;
+      S.workerWallet -= commission(j);
       job().step = 'completed';
       S.chat.push({ from: 'owner', text: 'تم، شكرا على الشغل. قيّمتك ٥ نجوم.' });
       toast('تم الدفع وتقييم العامل');
