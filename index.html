@@ -1,10 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
+    <script>
+    (function () {
+      window.addEventListener('error', function (e) {
+        var t = e && e.target;
+        if (!t || t.tagName !== 'SCRIPT' || !/index-[a-f0-9]+\.js/.test(t.src || '')) return;
+        if (sessionStorage.getItem('bundleRetry')) return;
+        sessionStorage.setItem('bundleRetry', '1');
+        try { if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }); } catch (x) {}
+        try { if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }); } catch (x) {}
+        setTimeout(function () { location.replace(location.pathname + '?fresh=' + Date.now()); }, 300);
+      }, true);
+    })();
+  </script>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>المخدم</title>
+    <title>المخدم — اطلب من تثق به لبيتك</title>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */
@@ -75,6 +88,22 @@
     @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
     @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-800.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
   </style>
+      <meta name="description" content="المخدم يوصلك بعمالة منزلية موثوقة: تنظيف وسباكة وكهرباء وطلبات إكرام، بأسعار واضحة ومواعيد من أول لحظة." />
+    <link rel="canonical" href="https://elmokhdem-app.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="المخدم" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:title" content="المخدم — اطلب من تثق به لبيتك" />
+    <meta property="og:description" content="المخدم يوصلك بعمالة منزلية موثوقة: تنظيف وسباكة وكهرباء وطلبات إكرام، بأسعار واضحة ومواعيد من أول لحظة." />
+    <meta property="og:url" content="https://elmokhdem-app.github.io/" />
+    <meta property="og:image" content="https://elmokhdem-app.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="المخدم — اطلب من تثق به لبيتك" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="المخدم — اطلب من تثق به لبيتك" />
+    <meta name="twitter:description" content="المخدم يوصلك بعمالة منزلية موثوقة: تنظيف وسباكة وكهرباء وطلبات إكرام، بأسعار واضحة ومواعيد من أول لحظة." />
+    <meta name="twitter:image" content="https://elmokhdem-app.github.io/og-image.png" />
   </head>
 
   <body>
@@ -82,7 +111,7 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/index-2ac2c108218d99238c3325fab9c12045.js" defer></script>
+  <script src="/_expo/static/js/web/index-4a850607d50591dc37cba0835823ba59.js" defer></script>
 <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {

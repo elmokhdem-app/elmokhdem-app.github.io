@@ -1,5 +1,5 @@
 // service worker: يخزن هيكل التطبيق فقط، ولا يخزن أي بيانات من الخادم
-const VERSION = '2ac2c108218d99238c3325fab9c12045';
+const VERSION = '4a850607d50591dc37cba0835823ba59';
 const SHELL = 'mokhdem-shell-' + VERSION;
 const PRECACHE = ['/offline.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
@@ -22,7 +22,7 @@ self.addEventListener('fetch', (e) => {
   // الصفحة نفسها: الشبكة أولا حتى يصل أي نشر جديد، ثم الكاش، ثم صفحة بلا اتصال
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then((res) => {
+      fetch(req, { cache: 'no-store' }).then((res) => {
         // لا نخزن إلا صفحة سليمة: مسار غير موجود يعود بصفحة 404 فلا تصلح كهيكل للتطبيق
         if (res && res.ok) { const copy = res.clone(); caches.open(SHELL).then((c) => c.put('/index.html', copy)); return res; }
         // مسار غير موجود على الصفحات الثابتة: نعرض هيكل التطبيق ونترك العنوان كما هو
