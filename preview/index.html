@@ -38,17 +38,23 @@
     <link rel="apple-touch-startup-image" href="/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
       <style id="pwa-css">
     /* ارتفاع الشاشة المرئي فعلاً: على متصفح الجوال يتمدد 100vh تحت شريط العنوان فيختفي آخر زر */
-    html, body, #root { background-color: #FFFFFF; height: 100vh; height: 100dvh; }
-    html, body { overflow: hidden; overscroll-behavior-y: none; }
+    /* max-height: 100% يحمي الحالة المعاكسة: آيفون مثبّت على الشاشة يبلّغ 100dvh أكبر من المساحة
+       المرئية، فيمتد التطبيق تحتها ويخرج شريط التبويب من أسفل الشاشة بلا طريقة لإرجاعه */
+    html, body, #root { background-color: #FFFFFF; height: 100vh; height: 100dvh; max-height: 100%; width: 100%; }
+    /* لا تمرير للصفحة ولا تكبير بالنقر المزدوج ولا شدّ نص تلقائي من سفاري */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html, body { overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
     /* الشاشة القابلة للتمرير تنتهي عند الحافة المرئية نفسها، فلا يبقى زر أسفلها مخفيًا */
-    #root > div { min-height: 0; }
+    #root > div { min-height: 0; min-width: 0; max-width: 100%; }
+    /* أي عنصر يفلت بعرضه لا يوسّع الصفحة ولا يجعلها تُسحب جانبيًا */
+    #root, #root > div { overflow-x: clip; }
     /* بلا إطار تركيز أسود على الأزرار: التغذية الراجعة تأتي من الضغط نفسه */
     [role="button"]:focus, [role="link"]:focus, div[tabindex]:focus, a:focus, input:focus, textarea:focus { outline: none !important; }
-    body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    body { -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
     /* شريط التبويب السفلي: يتولى التنقل ارتفاعه، ونضيف مساحة المؤشر فقط */
     [role="tablist"] { padding-bottom: env(safe-area-inset-bottom, 0px); }
     /* حقول الإدخال بخط 16 على الأقل حتى لا يقرّب سفاري الصفحة عند الكتابة */
-    input, textarea { font-size: max(16px, 1em); }
+    input, textarea, select { font-size: max(16px, 1em); }
     /* Cairo مقطوع على العربية واللاتيني فقط: أربعة أوزان 102 كيلوبايت بدل 368، ومستضاف مع الموقع لا من CDN */
     /* معاينة الصفحة الرئيسية: تحميل الخط المقطوع قبل أول رسم حتى لا يقفز النص */
   </style>
@@ -76,7 +82,7 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="_expo/static/js/web/index-4d2ef7ac0d9f483135bd5afd437d0806.js" defer></script>
+  <script src="_expo/static/js/web/index-433bd3c6682c3b7a6618b43765687933.js" defer></script>
 <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
