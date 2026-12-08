@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <script>
+    (function () {
+      window.addEventListener('error', function (e) {
+        var t = e && e.target;
+        if (!t || t.tagName !== 'SCRIPT' || !/index-[a-f0-9]+\.js/.test(t.src || '')) return;
+        if (sessionStorage.getItem('bundleRetry')) return;
+        sessionStorage.setItem('bundleRetry', '1');
+        try { if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }); } catch (x) {}
+        try { if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }); } catch (x) {}
+        setTimeout(function () { location.replace(location.pathname + '?fresh=' + Date.now()); }, 300);
+      }, true);
+    })();
+  </script>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>المخدم — اطلب من تثق به لبيتك</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/demoapp/favicon.ico"/>    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="المخدم" />
+    <meta name="theme-color" content="#0A0E10" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="apple-touch-startup-image" href="/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+      <style id="pwa-css">
+    /* ارتفاع الشاشة المرئي فعلاً: على متصفح الجوال يتمدد 100vh تحت شريط العنوان فيختفي آخر زر */
+    /* max-height: 100% يحمي الحالة المعاكسة: آيفون مثبّت على الشاشة يبلّغ 100dvh أكبر من المساحة
+       المرئية، فيمتد التطبيق تحتها ويخرج شريط التبويب من أسفل الشاشة بلا طريقة لإرجاعه */
+    html, body, #root { background-color: #FFFFFF; height: 100vh; height: 100dvh; max-height: 100%; width: 100%; }
+    /* لا تمرير للصفحة ولا تكبير بالنقر المزدوج ولا شدّ نص تلقائي من سفاري */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html, body { overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+    /* الشاشة القابلة للتمرير تنتهي عند الحافة المرئية نفسها، فلا يبقى زر أسفلها مخفيًا */
+    #root > div { min-height: 0; min-width: 0; max-width: 100%; }
+    /* أي عنصر يفلت بعرضه لا يوسّع الصفحة ولا يجعلها تُسحب جانبيًا */
+    #root, #root > div { overflow-x: clip; }
+    /* بلا إطار تركيز أسود على الأزرار: التغذية الراجعة تأتي من الضغط نفسه */
+    [role="button"]:focus, [role="link"]:focus, div[tabindex]:focus, a:focus, input:focus, textarea:focus { outline: none !important; }
+    body { -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+    /* شريط التبويب السفلي: يتولى التنقل ارتفاعه، ونضيف مساحة المؤشر فقط */
+    [role="tablist"] { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    /* حقول الإدخال بخط 16 على الأقل حتى لا يقرّب سفاري الصفحة عند الكتابة */
+    input, textarea, select { font-size: max(16px, 1em); }
+    /* Cairo مقطوع على العربية واللاتيني فقط: أربعة أوزان 102 كيلوبايت بدل 368، ومستضاف مع الموقع لا من CDN */
+    /* معاينة الصفحة الرئيسية: تحميل الخط المقطوع قبل أول رسم حتى لا يقفز النص */
+  </style>
+  <script>
+    (function () {
+      if (!/[?&]preview=home/.test(location.search)) return;
+      ['400', '600', '700', '800'].forEach(function (w) {
+        var l = document.createElement('link');
+        l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
+        l.href = '/fonts/cairo-' + w + '.woff2';
+        document.head.appendChild(l);
+      });
+    })();
+  </script>
+  <style>
+    @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-800.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+  </style>
+      <meta name="description" content="المخدم يوصلك بعمالة منزلية موثوقة: تنظيف وسباكة وكهرباء وطلبات إكرام، بأسعار واضحة ومواعيد من أول لحظة." />
+    <link rel="canonical" href="https://elmokhdem-app.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="المخدم" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:title" content="المخدم — اطلب من تثق به لبيتك" />
+    <meta property="og:description" content="المخدم يوصلك بعمالة منزلية موثوقة: تنظيف وسباكة وكهرباء وطلبات إكرام، بأسعار واضحة ومواعيد من أول لحظة." />
+    <meta property="og:url" content="https://elmokhdem-app.github.io/" />
+    <meta property="og:image" content="https://elmokhdem-app.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="المخدم — اطلب من تثق به لبيتك" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="المخدم — اطلب من تثق به لبيتك" />
+    <meta name="twitter:description" content="المخدم يوصلك بعمالة منزلية موثوقة: تنظيف وسباكة وكهرباء وطلبات إكرام، بأسعار واضحة ومواعيد من أول لحظة." />
+    <meta name="twitter:image" content="https://elmokhdem-app.github.io/og-image.png" />
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/demoapp/_expo/static/js/web/index-396fa58edae1d06d779fed59a046971a.js" defer></script>
+<script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
+  </script></body>
+</html>
