@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>الصفحة غير موجودة — المخدم</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <style>
+    html, body { height: 100%; margin: 0; background: #FBFAF7; color: #14293A; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+    .box { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px; gap: 14px; }
+    .logo { width: 64px; height: 64px; border-radius: 20px; background: #14293A; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    h1 { font-size: 22px; margin: 6px 0 0; }
+    p { color: #5C6B75; line-height: 1.9; margin: 0; max-width: 420px; font-size: 15px; }
+    a { display: inline-block; margin: 4px 6px; padding: 12px 20px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px; }
+    .primary { background: #14293A; color: #fff; }
+    .ghost { border: 1px solid #C9D2D8; color: #14293A; }
+  </style>
+  <script>
+    // المسارات اللي التطبيق نفسه بيعرفها: تروح للتطبيق. أي مسار تاني بيشوف صفحة 404 حقيقية.
+    (function () {
+      var APP = ['admin','services','ikram','requests','messages','map','account','job','post','assistant',
+        'applicants','negotiation','wallet','documents','ikram-order','invoice','partner','ratings','materials',
+        'shop','shops','board','provider','providers','area','privacy','terms','chat','welcome','phone','otp',
+        'login','register','forgot','delete-account'];
+      var seg = (location.pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
+      if (APP.indexOf(seg) !== -1) {
+        location.replace('/?from=' + encodeURIComponent(location.pathname + location.search + location.hash));
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="box">
+    <div class="logo">م</div>
+    <h1>الصفحة غير موجودة</h1>
+    <p>الرابط اللي فتحته مش موجود في المخدم. يمكن الرابط قديم أو فيه غلطة إملائية.</p>
+    <div>
+      <a class="primary" href="/">الصفحة الرئيسية</a>
+      <a class="ghost" href="/services">الخدمات</a>
+      <a class="ghost" href="/board">لوحة الطلبات</a>
+    </div>
+  </div>
+</body>
+</html>
