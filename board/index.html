@@ -90,6 +90,7 @@
     @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
     @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-800.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
   </style>
+      <meta name="app-build" content="a708bfbb677196034109e1c9d53c4f3c" />
       <meta name="description" content="طلبات مفتوحة في منطقتك، ومقدمو الخدمة يقدمون عروضهم على الطلب." />
     <link rel="canonical" href="https://elmokhdem-app.github.io/board/" />
     <meta property="og:type" content="website" />
@@ -113,11 +114,25 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/index-99341b5afb13904a7b4420e9e20403d1.js" defer></script>
+  <script src="/_expo/static/js/web/index-a708bfbb677196034109e1c9d53c4f3c.js" defer></script>
 <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      var hadController = !!navigator.serviceWorker.controller;
+      // updateViaCache: 'none' حتى لا يقدّم متصفح iOS نسخة sw.js قديمة من الكاش
+      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        try { reg.update(); } catch (e) {}
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') { try { reg.update(); } catch (e) {} }
+        });
+      }).catch(function () {});
+      // نسخة مثبتة على الشاشة الرئيسية بترجع من الخلفية بنفس الصفحة القديمة؛ أول ما العامل الجديد ياخد
+      // السيطرة بنعمل تحديث واحد (مرة واحدة، ومش في أول زيارة) فتشتغل الحزمة الجديدة من غير ما يقفل التطبيق.
+      var reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController) { hadController = true; return; }
+        if (reloaded) return;
+        reloaded = true;
+        location.reload();
       });
     }
   </script></body>
