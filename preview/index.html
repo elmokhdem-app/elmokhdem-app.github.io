@@ -64,6 +64,8 @@
     /* بلا إطار تركيز أسود على الأزرار: التغذية الراجعة تأتي من الضغط نفسه */
     [role="button"]:focus, [role="link"]:focus, div[tabindex]:focus, a:focus, input:focus, textarea:focus { outline: none !important; }
     body { -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+    /* أزرار: لمس فوري، وبلا تحديد نص أو قائمة آيفون تطلع مع الضغط العادي فتاخد الضغطة */
+    button, [role="button"], [role="link"], a { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
     /* شريط التبويب السفلي: يتولى التنقل ارتفاعه، ونضيف مساحة المؤشر فقط */
     [role="tablist"] { padding-bottom: env(safe-area-inset-bottom, 0px); }
     /* حقول الإدخال بخط 16 على الأقل حتى لا يقرّب سفاري الصفحة عند الكتابة */
@@ -111,7 +113,7 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="_expo/static/js/web/index-ad9e8175c6157957b3254ca3214ecbe0.js" defer></script>
+  <script src="_expo/static/js/web/index-99341b5afb13904a7b4420e9e20403d1.js" defer></script>
 <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
