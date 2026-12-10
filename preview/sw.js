@@ -1,5 +1,5 @@
 // service worker: يخزن هيكل التطبيق فقط، ولا يخزن أي بيانات من الخادم
-const VERSION = 'd505279738763a48f267665c0d6e5a5d';
+const VERSION = '658f2f556914c15f968ce38ec3831511';
 const SHELL = 'mokhdem-shell-' + VERSION;
 const PRECACHE = ['/offline.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 

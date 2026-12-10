@@ -53,7 +53,13 @@
     /* ارتفاع الشاشة المرئي فعلاً: على متصفح الجوال يتمدد 100vh تحت شريط العنوان فيختفي آخر زر */
     /* max-height: 100% يحمي الحالة المعاكسة: آيفون مثبّت على الشاشة يبلّغ 100dvh أكبر من المساحة
        المرئية، فيمتد التطبيق تحتها ويخرج شريط التبويب من أسفل الشاشة بلا طريقة لإرجاعه */
-    html, body, #root { background-color: #FFFFFF; height: 100vh; height: 100dvh; max-height: 100%; width: 100%; }
+    html, body { background-color: #FFFFFF; height: 100%; width: 100%; }
+    /* ارتفاع الشل = المساحة المرئية فعلا. --app-h بيتحدث من visualViewport في السكربت تحت،
+       وهو الرقم الوحيد اللي بيفضل صح في الآيفون المثبت على الشاشة الرئيسية. */
+    #root { height: 100vh; height: 100dvh; height: var(--app-h, 100dvh); max-height: var(--app-h, 100dvh); }
+    /* كل صندوق جوه الشل لازم يقدر يصغر للارتفاع المتاح، وإلا بياخد ارتفاع محتواه
+       فشريط التبويبات ينزل تحت الشاشة ومساحة التمرير تبقى شريط رفيع */
+    #root div, #root [role="tablist"], #root [role="tabpanel"] { min-height: 0; }
     /* لا تمرير للصفحة ولا تكبير بالنقر المزدوج ولا شدّ نص تلقائي من سفاري */
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     html, body { overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
@@ -74,6 +80,28 @@
     /* معاينة الصفحة الرئيسية: تحميل الخط المقطوع قبل أول رسم حتى لا يقفز النص */
   </style>
   <script>
+    // ارتفاع الشل من visualViewport: على الآيفون المثبت على الشاشة الرئيسية 100dvh بيكبر عن
+    // المساحة المرئية، فيخرج شريط التبويبات تحت الشاشة. بنقرأ الرقم الحقيقي ونحطه في --app-h.
+    // بنتجاهل الانخفاض الكبير (لوحة المفاتيح) حتى ما تقفزش الشاشة وقت الكتابة.
+    (function () {
+      var last = 0;
+      var apply = function (h) {
+        if (!h || h < 80) return;
+        if (last && h < last * 0.65) return;
+        last = h;
+        document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+      };
+      var read = function () {
+        apply((window.visualViewport && window.visualViewport.height) || window.innerHeight || document.documentElement.clientHeight);
+      };
+      read();
+      window.addEventListener('resize', read);
+      window.addEventListener('orientationchange', function () { setTimeout(read, 200); });
+      if (window.visualViewport) { window.visualViewport.addEventListener('resize', read); }
+      setTimeout(read, 150); setTimeout(read, 700); setTimeout(read, 2000);
+    })();
+  </script>
+  <script>
     (function () {
       if (!/[?&]preview=home/.test(location.search)) return;
       ['400', '600', '700', '800'].forEach(function (w) {
@@ -90,7 +118,7 @@
     @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
     @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-800.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
   </style>
-      <meta name="app-build" content="d505279738763a48f267665c0d6e5a5d" />
+      <meta name="app-build" content="658f2f556914c15f968ce38ec3831511" />
       <meta name="description" content="المخدم يوصلك بعمالة منزلية موثوقة: تنظيف وسباكة وكهرباء وطلبات إكرام، بأسعار واضحة ومواعيد من أول لحظة." />
     <link rel="canonical" href="https://elmokhdem-app.github.io/" />
     <meta property="og:type" content="website" />
@@ -114,7 +142,7 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="_expo/static/js/web/index-d505279738763a48f267665c0d6e5a5d.js" defer></script>
+  <script src="_expo/static/js/web/index-658f2f556914c15f968ce38ec3831511.js" defer></script>
 <script>
     if ('serviceWorker' in navigator) {
       var hadController = !!navigator.serviceWorker.controller;
