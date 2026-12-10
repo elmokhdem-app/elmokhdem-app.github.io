@@ -1,5 +1,5 @@
 // service worker: يخزن هيكل التطبيق فقط، ولا يخزن أي بيانات من الخادم
-const VERSION = 'eedbf627630d94854d1830b5003eaa8e';
+const VERSION = '17c5dbeb550364d7bfcad92647f01ef2';
 const SHELL = 'mokhdem-shell-' + VERSION;
 const PRECACHE = ['/offline.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
@@ -41,4 +41,37 @@ self.addEventListener('fetch', (e) => {
       }).catch(() => hit))
     );
   }
+// إشعار على شاشة القفل: الخادم بيبعت العنوان والنص جاهزين، والعامل بيعرضهم.
+// من غير الهاندلر ده أي إشعار بيتبعت بيضيع، والمتصفح بيعتبر الاشتراك ميت.
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = {}; }
+  const title = (d && d.title) || 'المخدم';
+  e.waitUntil(self.registration.showNotification(title, {
+    body: (d && d.body) || '',
+    icon: '/icon-192.png',
+    badge: '/icon-192.png',
+    dir: 'rtl',
+    lang: 'ar',
+    tag: (d && d.tag) || 'mokhdem',
+    data: { url: (d && d.url) || '/announcements' },
+  }));
+});
+
+// الضغط على الإشعار: يفتح المخدم على صندوق الرسائل والعروض، أو يرجع لنافذة مفتوحة
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const data = e.notification.data || {};
+  const target = data.url || '/announcements';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    for (let i = 0; i < list.length; i += 1) {
+      const c = list[i];
+      if (c.url.indexOf(self.location.origin) === 0) {
+        return c.focus().then(() => (c.navigate ? c.navigate(target).catch(() => {}) : null)).catch(() => self.clients.openWindow(target));
+      }
+    }
+    return self.clients.openWindow(target);
+  }));
+});
+
 });
