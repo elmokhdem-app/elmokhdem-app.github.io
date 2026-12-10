@@ -41,6 +41,7 @@ self.addEventListener('fetch', (e) => {
       }).catch(() => hit))
     );
   }
+});
 // إشعار على شاشة القفل: الخادم بيبعت العنوان والنص جاهزين، والعامل بيعرضهم.
 // من غير الهاندلر ده أي إشعار بيتبعت بيضيع، والمتصفح بيعتبر الاشتراك ميت.
 self.addEventListener('push', (e) => {
@@ -72,6 +73,4 @@ self.addEventListener('notificationclick', (e) => {
     }
     return self.clients.openWindow(target);
   }));
-});
-
 });
