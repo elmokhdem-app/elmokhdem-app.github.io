@@ -119,9 +119,10 @@
     @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-800.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
   </style>
   <style id="boot-css">
-    #boot-mark { position: fixed; inset: 0; z-index: 9999; background: #0B1512; display: flex; align-items: center; justify-content: center;
+    html, body { background-color: #0B1512; }
+    #boot-mark { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9999; background: #0B1512; display: flex; align-items: center; justify-content: center;
       transition: opacity 220ms ease-out; }
-    #boot-mark img { width: min(46vw, 190px); height: auto; display: block; animation: bootIn 420ms cubic-bezier(.22,.61,.36,1) both; }
+    #boot-mark img { width: min(52vw, 210px); height: auto; display: block; animation: bootIn 420ms cubic-bezier(.22,.61,.36,1) both; }
     @keyframes bootIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
     #boot-mark.gone { opacity: 0; pointer-events: none; }
     @media (prefers-reduced-motion: reduce) { #boot-mark img { animation: none; } }
