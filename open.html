@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>افتح تطبيق المخدم</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:#071310; color:#F2F8F5;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,sans-serif;
+    display:flex; align-items:center; justify-content:center; padding:24px; }
+  .card { width:100%; max-width:420px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+    border-radius:22px; padding:26px 20px; text-align:center; box-shadow:0 18px 40px rgba(0,0,0,.45); }
+  .mark { width:74px; height:74px; margin:0 auto 16px; border-radius:22px; display:flex; align-items:center; justify-content:center;
+    font-size:34px; background:rgba(92,234,178,.14); border:1px solid rgba(92,234,178,.30); box-shadow:0 0 28px rgba(92,234,178,.25); }
+  .mark img { width:74px; height:74px; border-radius:20px; display:block; }
+  h1 { font-size:23px; margin:0 0 6px; }
+  p { margin:0 0 18px; color:rgba(233,244,239,.62); font-size:14px; line-height:1.6; }
+  a.btn { display:block; background:#5CEAB2; color:#04231B; text-decoration:none; font-weight:700; font-size:16px;
+    padding:15px; border-radius:14px; }
+  .alt { margin-top:16px; font-size:12.5px; color:rgba(233,244,239,.55); line-height:1.7; }
+  .alt a { color:#5CEAB2; }
+  code { display:block; margin-top:14px; padding:10px; border-radius:10px; background:rgba(0,0,0,.35);
+    font-size:10.5px; color:rgba(233,244,239,.55); word-break:break-all; direction:ltr; text-align:left; }
+</style></head>
+<body>
+  <div class="card">
+    <div class="mark"><img alt="المخدم" src="/icon-192.png" width="74" height="74"></div>
+    <h1>افتح تطبيق المخدم</h1>
+    <p>هنوديك على Expo Go، والتطبيق هيفتح لوحده.</p>
+    <a class="btn" id="go" href="#">افتح التطبيق</a>
+    <div class="alt">
+      لو مفيش استجابة، نزّل <a href="https://apps.apple.com/app/expo-go/id982107779">Expo Go</a> من App Store وجرّب تاني.
+      <code id="link"></code>
+    </div>
+  </div>
+<script>
+  // نفس صفحة /open القديمة، بس ثابتة على Pages: مش بتعتمد على سيرفر ممكن يكون نايم.
+  // ?m= رمز دخول لمرة واحدة، و?v= بيغيّر شكل اللينك عشان Expo Go يجيب آخر نسخة مش الكاش.
+  (function () {
+    var BASE = 'exp://u.expo.dev/06db05ed-1e77-4567-80e9-18a2fa3fbfa6?channel-name=production&runtime-version=exposdk:58.0.0';
+    var q = new URLSearchParams(window.location.search || '');
+    var rawM = q.get('m') || '';
+    var code = /^[A-Za-z0-9]{32,}$/.test(rawM) ? rawM : '';
+    var v = (q.get('v') || '').replace(/[^A-Za-z0-9._-]/g, '').slice(0, 24);
+    var target = BASE + (v ? '&v=' + encodeURIComponent(v) : '') + (code ? '&m=' + encodeURIComponent(code) : '');
+    var btn = document.getElementById('go');
+    btn.setAttribute('href', target);
+    document.getElementById('link').textContent = target;
+    // الزرار بيفتح اللينك بنفسه (href) — من غير منع للسلوك الافتراضي، لأن iOS بيثق في ضغطة المستخدم
+    setTimeout(function () { if (!document.hidden) { window.location.href = target; } }, 900);
+  })();
+</script>
+</body></html>
