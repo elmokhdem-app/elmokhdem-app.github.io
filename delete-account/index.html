@@ -118,7 +118,22 @@
     @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
     @font-face { font-family: 'CairoV2'; src: url('/fonts/cairo-800.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
   </style>
-      <meta name="app-build" content="03ab996072e1cf22b2214245f849fd1f" />
+  <style id="mok-motion">
+@media (prefers-reduced-motion: no-preference){
+[data-motion="rise"]{animation:mokRise .34s cubic-bezier(.22,.61,.36,1) both}
+[data-motion="pop"]{animation:mokPop .26s cubic-bezier(.22,.61,.36,1) both}
+[data-motion="fade"]{animation:mokFade .2s ease-out both}
+[data-motion="pulse"]{animation:mokPulse 1.5s ease-in-out infinite}
+[data-motion-delay="1"]{animation-delay:.05s}[data-motion-delay="2"]{animation-delay:.1s}[data-motion-delay="3"]{animation-delay:.15s}[data-motion-delay="4"]{animation-delay:.2s}[data-motion-delay="5"]{animation-delay:.25s}[data-motion-delay="6"]{animation-delay:.3s}[data-motion-delay="7"]{animation-delay:.35s}[data-motion-delay="8"]{animation-delay:.4s}
+[data-press="1"]{transition:transform .12s ease-out,opacity .12s ease-out}
+[data-press="1"]:active{transform:scale(.985)}
+}
+@keyframes mokRise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes mokPop{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+@keyframes mokFade{from{opacity:0}to{opacity:1}}
+@keyframes mokPulse{0%,100%{opacity:.55}50%{opacity:1}}
+</style>
+    <meta name="app-build" content="48fdf5660458b0c4417ca80c47ca8124" />
       <meta name="description" content="اطلب حذف حسابك في المخدم من غير ما تنزّل التطبيق، واعرف بالظبط إيه اللي هيتمسح قبل ما تأكد." />
     <link rel="canonical" href="https://elmokhdem-app.github.io/delete-account/" />
     <meta property="og:type" content="website" />
@@ -142,7 +157,7 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/index-03ab996072e1cf22b2214245f849fd1f.js" defer></script>
+  <script src="/_expo/static/js/web/index-48fdf5660458b0c4417ca80c47ca8124.js" defer></script>
 <script>
     if ('serviceWorker' in navigator) {
       var hadController = !!navigator.serviceWorker.controller;
