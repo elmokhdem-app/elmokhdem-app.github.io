@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0B1512" />
+<title>المخدم على iPhone</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100dvh; background: #0B1512; color: #F2F5F4;
+    font-family: "IBM Plex Sans Arabic", "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    display: flex; justify-content: center; padding: 28px 20px 40px;
+  }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  .mark { width: 104px; height: 104px; display: block; margin: 8px auto 4px; border-radius: 24px; }
+  h1 { font-size: 27px; margin: 14px 0 6px; font-weight: 700; letter-spacing: 0; }
+  .sub { margin: 0 0 22px; color: #9AA5A0; font-size: 15px; line-height: 1.6; }
+  .cta {
+    display: block; width: 100%; padding: 17px 18px; border-radius: 16px; border: 0;
+    background: #1F7A5A; color: #fff; font-size: 17px; font-weight: 700; text-decoration: none;
+    font-family: inherit;
+  }
+  .cta:active { transform: translateY(1px); }
+  .qrbox { background: #101C18; border: 1px solid #1E2C28; border-radius: 20px; padding: 18px; margin: 18px 0; }
+  .qrbox img { width: 190px; height: 190px; display: block; margin: 0 auto; background: #fff; border-radius: 12px; padding: 8px; }
+  .qrbox p { margin: 12px 0 0; color: #9AA5A0; font-size: 13px; }
+  ol { text-align: right; margin: 22px 0 0; padding: 0 20px 0 0; color: #C9D2CE; font-size: 14.5px; line-height: 1.9; }
+  ol li { margin-bottom: 10px; }
+  a.store { color: #6FD3A8; }
+  .link { margin-top: 20px; font-size: 12px; color: #6B7B76; word-break: break-all; direction: ltr; }
+  .note { margin-top: 18px; font-size: 12.5px; color: #6B7B76; line-height: 1.7; }
+</style>
+</head>
+<body>
+<main>
+  <img class="mark" src="/icon-192.png" alt="المخدم" />
+  <h1>المخدم على iPhone</h1>
+  <p class="sub">التطبيق الحقيقي، يفتح من Expo Go على تليفونك من غير متجر ومن غير حساب مطوّر.</p>
+
+  <a class="cta" id="open" href="#">افتح التطبيق في Expo Go</a>
+
+  <div class="qrbox">
+    <img id="qr" alt="كود فتح التطبيق" />
+    <p>أو امسح الكود بكاميرا الآيفون</p>
+  </div>
+
+  <ol>
+    <li>نزّل <a class="store" href="https://apps.apple.com/app/expo-go/id982107779">Expo Go</a> من App Store (مجاني).</li>
+    <li>ارجع لهذه الصفحة واضغط الزر الأخضر، أو امسح الكود بكاميرا الآيفون.</li>
+    <li>لو سألك «افتح في Expo Go؟» اضغط «فتح».</li>
+  </ol>
+
+  <p class="note">أول تحميل بياخد ثانية أو اتنين على الواي فاي. بعد كده التطبيق بيفتح عادي.</p>
+  <p class="link" id="raw"></p>
+</main>
+<script>
+  var PROJECT = '06db05ed-1e77-4567-80e9-18a2fa3fbfa6';
+  var RUNTIME = 'exposdk:58.0.0';
+  var CHANNEL = 'production';
+  var deep = 'exp://u.expo.dev/' + PROJECT + '?runtime-version=' + encodeURIComponent(RUNTIME) + '&channel-name=' + CHANNEL;
+  var qr = 'https://qr.expo.dev/eas-update?slug=exp&projectId=' + PROJECT + '&runtimeVersion=' + encodeURIComponent(RUNTIME) + '&channel=' + CHANNEL;
+  document.getElementById('open').setAttribute('href', deep);
+  document.getElementById('qr').src = qr;
+  document.getElementById('raw').textContent = deep;
+</script>
+</body>
+</html>
