@@ -6,31 +6,35 @@
 <meta name="theme-color" content="#0B1512" />
 <title>المخدم على iPhone</title>
 <style>
+  @font-face { font-family: 'PlexAR'; src: url('/fonts/plex-ar-600.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'PlexAR'; src: url('/fonts/plex-ar-700.ttf') format('truetype'); font-weight: 700; font-display: swap; }
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100dvh; background: #0B1512; color: #F2F5F4;
-    font-family: "IBM Plex Sans Arabic", "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    display: flex; justify-content: center; padding: 28px 20px 40px;
+    font-family: 'PlexAR', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 600; display: flex; justify-content: center; padding: 28px 20px 40px;
   }
   main { width: 100%; max-width: 420px; text-align: center; }
   .mark { width: 104px; height: 104px; display: block; margin: 8px auto 4px; border-radius: 24px; }
-  h1 { font-size: 27px; margin: 14px 0 6px; font-weight: 700; letter-spacing: 0; }
-  .sub { margin: 0 0 22px; color: #9AA5A0; font-size: 15px; line-height: 1.6; }
+  h1 { font-size: 26px; margin: 14px 0 6px; font-weight: 700; }
+  .sub { margin: 0 0 22px; color: #9AA5A0; font-size: 15px; line-height: 1.7; }
   .cta {
     display: block; width: 100%; padding: 17px 18px; border-radius: 16px; border: 0;
-    background: #1F7A5A; color: #fff; font-size: 17px; font-weight: 700; text-decoration: none;
-    font-family: inherit;
+    background: #1F7A5A; color: #fff; font-size: 17px; font-weight: 700; text-decoration: none; font-family: inherit;
   }
   .cta:active { transform: translateY(1px); }
-  .qrbox { background: #101C18; border: 1px solid #1E2C28; border-radius: 20px; padding: 18px; margin: 18px 0; }
+  .qrbox { background: #101C18; border: 1px solid #1E2C28; border-radius: 20px; padding: 18px; margin: 18px 0 6px; }
   .qrbox img { width: 190px; height: 190px; display: block; margin: 0 auto; background: #fff; border-radius: 12px; padding: 8px; }
   .qrbox p { margin: 12px 0 0; color: #9AA5A0; font-size: 13px; }
-  ol { text-align: right; margin: 22px 0 0; padding: 0 20px 0 0; color: #C9D2CE; font-size: 14.5px; line-height: 1.9; }
-  ol li { margin-bottom: 10px; }
+  .steps { margin: 20px 0 0; display: flex; flex-direction: column; gap: 12px; }
+  .step { display: flex; align-items: flex-start; gap: 10px; text-align: right; }
+  .num { flex: 0 0 24px; width: 24px; height: 24px; border-radius: 12px; background: #16241F; border: 1px solid #22332D;
+         color: #6FD3A8; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .step p { margin: 0; color: #C9D2CE; font-size: 14.5px; line-height: 1.75; }
   a.store { color: #6FD3A8; }
-  .link { margin-top: 20px; font-size: 12px; color: #6B7B76; word-break: break-all; direction: ltr; }
   .note { margin-top: 18px; font-size: 12.5px; color: #6B7B76; line-height: 1.7; }
+  .link { margin-top: 18px; font-size: 11px; color: #55635F; word-break: break-all; direction: ltr; }
 </style>
 </head>
 <body>
@@ -46,13 +50,13 @@
     <p>أو امسح الكود بكاميرا الآيفون</p>
   </div>
 
-  <ol>
-    <li>نزّل <a class="store" href="https://apps.apple.com/app/expo-go/id982107779">Expo Go</a> من App Store (مجاني).</li>
-    <li>ارجع لهذه الصفحة واضغط الزر الأخضر، أو امسح الكود بكاميرا الآيفون.</li>
-    <li>لو سألك «افتح في Expo Go؟» اضغط «فتح».</li>
-  </ol>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><p>نزّل <a class="store" href="https://apps.apple.com/app/expo-go/id982107779">Expo Go</a> من App Store، مجاني.</p></div>
+    <div class="step"><div class="num">2</div><p>ارجع لهذه الصفحة واضغط الزر الأخضر، أو امسح الكود بكاميرا الآيفون.</p></div>
+    <div class="step"><div class="num">3</div><p>لو سألك «افتح في Expo Go؟» اضغط «فتح».</p></div>
+  </div>
 
-  <p class="note">أول تحميل بياخد ثانية أو اتنين على الواي فاي. بعد كده التطبيق بيفتح عادي.</p>
+  <p class="note">أول تحميل بياخد ثانية أو اتنين على الواي فاي، وبعد كده التطبيق بيفتح عادي.</p>
   <p class="link" id="raw"></p>
 </main>
 <script>
