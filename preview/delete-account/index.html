@@ -142,7 +142,7 @@
 @keyframes mokFade{from{opacity:0}to{opacity:1}}
 @keyframes mokPulse{0%,100%{opacity:.55}50%{opacity:1}}
 </style>
-    <meta name="app-build" content="539d543a11f762b2ca300c3fd3a06332" />
+    <meta name="app-build" content="a4b280ff6bcb6631e4c209768d713dae" />
       <meta name="description" content="اطلب حذف حسابك في المخدم من غير ما تنزّل التطبيق، واعرف بالظبط إيه اللي هيتمسح قبل ما تأكد." />
     <link rel="canonical" href="https://elmokhdem-app.github.io/delete-account/" />
     <meta property="og:type" content="website" />
@@ -187,8 +187,21 @@
     })();
   </script>
   <div id="root"></div>
-  <script src="/_expo/static/js/web/index-539d543a11f762b2ca300c3fd3a06332.js" defer></script>
+  <script src="/_expo/static/js/web/index-a4b280ff6bcb6631e4c209768d713dae.js" defer></script>
 <script>
+    (function () {
+      if (!window.fetch) return;
+      try {
+        var ref = document.referrer || '';
+        var from = ref && ref.indexOf(location.origin) !== 0 ? 'link' : 'direct';
+        fetch('https://el-mokhdem-api3.onrender.com/telemetry/view', {
+          method: 'POST', keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ path: location.pathname, from: from }),
+        }).catch(function () {});
+      } catch (e) { /* العدّاد مايصحش يوقف الصفحة */ }
+    })();
+  </script><script>
     (function () {
       if (!window.fetch) return;
       var API = 'https://el-mokhdem-api3.onrender.com';
