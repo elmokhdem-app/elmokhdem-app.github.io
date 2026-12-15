@@ -189,6 +189,41 @@
   <div id="root"></div>
   <script src="/_expo/static/js/web/index-728dfa98c5c6f18a38935448927b1487.js" defer></script>
 <script>
+    (function () {
+      if (!window.fetch) return;
+      var API = 'https://el-mokhdem-api3.onrender.com';
+      var seen = {};
+      function clean(v, n) {
+        return String(v == null ? '' : v)
+          .replace(/[w.+-]+@[w-]+.[w.]+/g, '[email]')
+          .replace(/d{10,15}/g, '[number]')
+          .replace(/(?:+?20)?1[0-2]d{8}/g, '[phone]')
+          .slice(0, n);
+      }
+      function send(msg, stack) {
+        try {
+          msg = clean(msg, 300);
+          if (!msg) return;
+          var key = msg + '|' + location.pathname;
+          if (seen[key]) return;
+          seen[key] = 1;
+          var m = location.pathname.match(/job/([a-f0-9]{24})/i);
+          fetch(API + '/telemetry/error', {
+            method: 'POST', keepalive: true,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: msg, stack: clean(stack, 1500), path: clean(location.pathname, 120), jobId: m ? m[1] : '', platform: 'web' }),
+          }).catch(function () {});
+        } catch (e) { /* التقارير مايصحش توقف الصفحة */ }
+      }
+      window.addEventListener('error', function (e) {
+        if (e && e.message) send(e.message, e.error && e.error.stack);
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e && e.reason;
+        send((r && r.message) || String(r || 'unhandled rejection'), r && r.stack);
+      });
+    })();
+  </script><script>
     if ('serviceWorker' in navigator) {
       var hadController = !!navigator.serviceWorker.controller;
       // updateViaCache: 'none' حتى لا يقدّم متصفح iOS نسخة sw.js قديمة من الكاش
