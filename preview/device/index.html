@@ -201,9 +201,14 @@
         if (!el) return;
         var done = false;
         function hide() { if (done) return; done = true; if (el && el.parentNode) el.parentNode.removeChild(el); }
+        // الهيكل يفضل لحد ما التطبيق يرسم حاجة فعلية: صفحة اللينك المباشر كانت بتقعد
+        // ثانيتين فاضية لأن #root بياخد أبناء قبل ما الشاشة ترسم
         function watch() {
           var root = document.getElementById('root');
-          if (root && root.children && root.children.length) { setTimeout(hide, 60); return; }
+          if (root && root.children && root.children.length) {
+            var painted = (root.innerText || '').trim().length > 0 || !!root.querySelector('img,svg,canvas,iframe');
+            if (painted) { setTimeout(hide, 80); return; }
+          }
           requestAnimationFrame(watch);
         }
         watch();
