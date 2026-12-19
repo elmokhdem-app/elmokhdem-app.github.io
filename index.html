@@ -144,7 +144,7 @@
 @keyframes mokFade{from{opacity:0}to{opacity:1}}
 @keyframes mokPulse{0%,100%{opacity:.55}50%{opacity:1}}
 </style>
-    <meta name="app-build" content="6465c19b55fdfcbc821b30c394233587" />
+    <meta name="app-build" content="ea2b5d7ba851008264d280f1a2bc7c93" />
       <meta name="description" content="المخدم يوصلك بعمالة منزلية موثوقة: تنظيف وسباكة وكهرباء وطلبات إكرام، بأسعار واضحة ومواعيد من أول لحظة." />
     <link rel="canonical" href="https://elmokhdem-app.github.io/" />
     <meta property="og:type" content="website" />
@@ -260,7 +260,7 @@
     })();
   </script>
   <div id="root"></div>
-  <script src="/_expo/static/js/web/index-6465c19b55fdfcbc821b30c394233587.js" defer></script>
+  <script src="/_expo/static/js/web/index-ea2b5d7ba851008264d280f1a2bc7c93.js" defer></script>
 <script>
     (function () {
       if (!window.fetch) return;
@@ -281,9 +281,9 @@
       var seen = {};
       function clean(v, n) {
         return String(v == null ? '' : v)
-          .replace(/[w.+-]+@[w-]+.[w.]+/g, '[email]')
-          .replace(/d{10,15}/g, '[number]')
-          .replace(/(?:+?20)?1[0-2]d{8}/g, '[phone]')
+          .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]')
+          .replace(/\b\d{10,15}\b/g, '[number]')
+          .replace(/\b(?:\+?20)?1[0-2]\d{8}\b/g, '[phone]')
           .slice(0, n);
       }
       function send(msg, stack) {
