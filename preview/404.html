@@ -1,10 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
+    <script>
+    (function () {
+      window.addEventListener('error', function (e) {
+        var t = e && e.target;
+        if (!t || t.tagName !== 'SCRIPT' || !/index-[a-f0-9]+\.js/.test(t.src || '')) return;
+        if (sessionStorage.getItem('bundleRetry')) return;
+        sessionStorage.setItem('bundleRetry', '1');
+        try { if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }); } catch (x) {}
+        try { if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }); } catch (x) {}
+        setTimeout(function () { location.replace(location.pathname + '?fresh=' + Date.now()); }, 300);
+      }, true);
+    })();
+  </script>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>المخدم</title>
+    <title>المخدم — اطلب من تثق به لبيتك</title>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */
@@ -116,6 +129,38 @@
     #boot-mark.gone { opacity: 0; pointer-events: none; }
     @media (prefers-reduced-motion: reduce) { #boot-mark img { animation: none; } }
   </style>
+  <style id="mok-motion">
+@media (prefers-reduced-motion: no-preference){
+[data-motion="rise"]{animation:mokRise .34s cubic-bezier(.22,.61,.36,1) both}
+[data-motion="pop"]{animation:mokPop .26s cubic-bezier(.22,.61,.36,1) both}
+[data-motion="fade"]{animation:mokFade .2s ease-out both}
+[data-motion="pulse"]{animation:mokPulse 1.5s ease-in-out infinite}
+[data-motion-delay="1"]{animation-delay:.05s}[data-motion-delay="2"]{animation-delay:.1s}[data-motion-delay="3"]{animation-delay:.15s}[data-motion-delay="4"]{animation-delay:.2s}[data-motion-delay="5"]{animation-delay:.25s}[data-motion-delay="6"]{animation-delay:.3s}[data-motion-delay="7"]{animation-delay:.35s}[data-motion-delay="8"]{animation-delay:.4s}
+[data-press="1"]{transition:transform .12s ease-out,opacity .12s ease-out}
+[data-press="1"]:active{transform:scale(.985)}
+}
+@keyframes mokRise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes mokPop{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+@keyframes mokFade{from{opacity:0}to{opacity:1}}
+@keyframes mokPulse{0%,100%{opacity:.55}50%{opacity:1}}
+</style>
+    <meta name="app-build" content="5b900460afc851140c07cb2100eeb82a" />
+      <meta name="description" content="المخدم يوصلك بعمالة منزلية موثوقة: تنظيف وسباكة وكهرباء وطلبات إكرام، بأسعار واضحة ومواعيد من أول لحظة." />
+    <link rel="canonical" href="https://elmokhdem-app.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="المخدم" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:title" content="المخدم — اطلب من تثق به لبيتك" />
+    <meta property="og:description" content="المخدم يوصلك بعمالة منزلية موثوقة: تنظيف وسباكة وكهرباء وطلبات إكرام، بأسعار واضحة ومواعيد من أول لحظة." />
+    <meta property="og:url" content="https://elmokhdem-app.github.io/" />
+    <meta property="og:image" content="https://elmokhdem-app.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="المخدم — اطلب من تثق به لبيتك" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="المخدم — اطلب من تثق به لبيتك" />
+    <meta name="twitter:description" content="المخدم يوصلك بعمالة منزلية موثوقة: تنظيف وسباكة وكهرباء وطلبات إكرام، بأسعار واضحة ومواعيد من أول لحظة." />
+    <meta name="twitter:image" content="https://elmokhdem-app.github.io/og-image.png" />
   </head>
 
   <body>
@@ -192,5 +237,73 @@
   </script>
   <div id="root"></div>
   <script src="/_expo/static/js/web/index-5b900460afc851140c07cb2100eeb82a.js" defer></script>
-</body>
+<script>
+    (function () {
+      if (!window.fetch) return;
+      try {
+        var ref = document.referrer || '';
+        var from = ref && ref.indexOf(location.origin) !== 0 ? 'link' : 'direct';
+        fetch('https://el-mokhdem-api3.onrender.com/telemetry/view', {
+          method: 'POST', keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ path: location.pathname, from: from }),
+        }).catch(function () {});
+      } catch (e) { /* العدّاد مايصحش يوقف الصفحة */ }
+    })();
+  </script><script>
+    (function () {
+      if (!window.fetch) return;
+      var API = 'https://el-mokhdem-api3.onrender.com';
+      var seen = {};
+      function clean(v, n) {
+        return String(v == null ? '' : v)
+          .replace(/[w.+-]+@[w-]+.[w.]+/g, '[email]')
+          .replace(/d{10,15}/g, '[number]')
+          .replace(/(?:+?20)?1[0-2]d{8}/g, '[phone]')
+          .slice(0, n);
+      }
+      function send(msg, stack) {
+        try {
+          msg = clean(msg, 300);
+          if (!msg) return;
+          var key = msg + '|' + location.pathname;
+          if (seen[key]) return;
+          seen[key] = 1;
+          var m = location.pathname.match(/job/([a-f0-9]{24})/i);
+          fetch(API + '/telemetry/error', {
+            method: 'POST', keepalive: true,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: msg, stack: clean(stack, 1500), path: clean(location.pathname, 120), jobId: m ? m[1] : '', platform: 'web' }),
+          }).catch(function () {});
+        } catch (e) { /* التقارير مايصحش توقف الصفحة */ }
+      }
+      window.addEventListener('error', function (e) {
+        if (e && e.message) send(e.message, e.error && e.error.stack);
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e && e.reason;
+        send((r && r.message) || String(r || 'unhandled rejection'), r && r.stack);
+      });
+    })();
+  </script><script>
+    if ('serviceWorker' in navigator) {
+      var hadController = !!navigator.serviceWorker.controller;
+      // updateViaCache: 'none' حتى لا يقدّم متصفح iOS نسخة sw.js قديمة من الكاش
+      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        try { reg.update(); } catch (e) {}
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') { try { reg.update(); } catch (e) {} }
+        });
+      }).catch(function () {});
+      // نسخة مثبتة على الشاشة الرئيسية بترجع من الخلفية بنفس الصفحة القديمة؛ أول ما العامل الجديد ياخد
+      // السيطرة بنعمل تحديث واحد (مرة واحدة، ومش في أول زيارة) فتشتغل الحزمة الجديدة من غير ما يقفل التطبيق.
+      var reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController) { hadController = true; return; }
+        if (reloaded) return;
+        reloaded = true;
+        location.reload();
+      });
+    }
+  </script></body>
 </html>
