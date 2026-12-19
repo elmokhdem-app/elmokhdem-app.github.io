@@ -293,7 +293,7 @@
           var key = msg + '|' + location.pathname;
           if (seen[key]) return;
           seen[key] = 1;
-          var m = location.pathname.match(/job/([a-f0-9]{24})/i);
+          var m = location.pathname.match(/job\/([a-f0-9]{24})/i);
           fetch(API + '/telemetry/error', {
             method: 'POST', keepalive: true,
             headers: { 'Content-Type': 'application/json' },
