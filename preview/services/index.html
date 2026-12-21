@@ -14,6 +14,19 @@
       }, true);
     })();
   </script>
+    <script>
+    (function () {
+      window.addEventListener('error', function (e) {
+        var t = e && e.target;
+        if (!t || t.tagName !== 'SCRIPT' || !/index-[a-f0-9]+\.js/.test(t.src || '')) return;
+        if (sessionStorage.getItem('bundleRetry')) return;
+        sessionStorage.setItem('bundleRetry', '1');
+        try { if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }); } catch (x) {}
+        try { if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }); } catch (x) {}
+        setTimeout(function () { location.replace(location.pathname + '?fresh=' + Date.now()); }, 300);
+      }, true);
+    })();
+  </script>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
@@ -145,6 +158,23 @@
 @keyframes mokPulse{0%,100%{opacity:.55}50%{opacity:1}}
 </style>
     <meta name="app-build" content="9ccc58c73236b597e1c1626f2c3221d4" />
+      <meta name="description" content="المخدم يوصلك بعمالة منزلية موثوقة: تنظيف وسباكة وكهرباء وطلبات إكرام، بأسعار واضحة ومواعيد من أول لحظة." />
+    <link rel="canonical" href="https://elmokhdem-app.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="المخدم" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:title" content="المخدم — اطلب من تثق به لبيتك" />
+    <meta property="og:description" content="المخدم يوصلك بعمالة منزلية موثوقة: تنظيف وسباكة وكهرباء وطلبات إكرام، بأسعار واضحة ومواعيد من أول لحظة." />
+    <meta property="og:url" content="https://elmokhdem-app.github.io/" />
+    <meta property="og:image" content="https://elmokhdem-app.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="المخدم — اطلب من تثق به لبيتك" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="المخدم — اطلب من تثق به لبيتك" />
+    <meta name="twitter:description" content="المخدم يوصلك بعمالة منزلية موثوقة: تنظيف وسباكة وكهرباء وطلبات إكرام، بأسعار واضحة ومواعيد من أول لحظة." />
+    <meta name="twitter:image" content="https://elmokhdem-app.github.io/og-image.png" />
+      <style>:root{color-scheme:only light}html,body{background:#EDF1F7}</style>
       <meta name="description" content="تصفح خدمات المخدم المتاحة في منطقتك وأسعارها، واطلب الخدمة في دقائق." />
     <link rel="canonical" href="https://elmokhdem-app.github.io/services/" />
     <meta property="og:type" content="website" />
