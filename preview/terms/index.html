@@ -144,7 +144,9 @@
 @keyframes mokFade{from{opacity:0}to{opacity:1}}
 @keyframes mokPulse{0%,100%{opacity:.55}50%{opacity:1}}
 </style>
-    <meta name="app-build" content="22e70af7e1590c48fff5c4536d1adf15" />
+    <meta name="app-build" content="16545d77ce3a491428abe86796fc9481" />
+      <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'" />
+      <style>:root{color-scheme:only light}html,body{background:#EDF1F7}</style>
       <meta name="description" content="شروط استخدام تطبيق المخدم بين صاحب الطلب ومقدم الخدمة." />
     <link rel="canonical" href="https://elmokhdem-app.github.io/terms/" />
     <meta property="og:type" content="website" />
@@ -260,14 +262,14 @@
     })();
   </script>
   <div id="root"></div>
-  <script src="/_expo/static/js/web/index-22e70af7e1590c48fff5c4536d1adf15.js" defer></script>
+  <script src="/_expo/static/js/web/index-16545d77ce3a491428abe86796fc9481.js" defer></script>
 <script>
     (function () {
       if (!window.fetch) return;
       try {
         var ref = document.referrer || '';
         var from = ref && ref.indexOf(location.origin) !== 0 ? 'link' : 'direct';
-        fetch('https://el-mokhdem-api3.onrender.com/telemetry/view', {
+        fetch('https://el-mokhdem-api4.onrender.com/telemetry/view', {
           method: 'POST', keepalive: true,
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ path: location.pathname, from: from }),
@@ -277,7 +279,7 @@
   </script><script>
     (function () {
       if (!window.fetch) return;
-      var API = 'https://el-mokhdem-api3.onrender.com';
+      var API = 'https://el-mokhdem-api4.onrender.com';
       var seen = {};
       function clean(v, n) {
         return String(v == null ? '' : v)
