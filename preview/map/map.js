@@ -24,6 +24,17 @@
   }
 
   var map = L.map('m', { zoomControl: zoomControl, scrollWheelZoom: true }).setView([lat, lng], zoom);
+
+  // الإطار بيدخل بحجمه النهائي بعد أول رسم، فبنبلّغ ليفلت بحجمه الصح بدل ما يفضل مرسوم على مقاس صغير
+  function resize() { try { map.invalidateSize(); } catch (e) { /* بلا */ } }
+  setTimeout(resize, 60);
+  setTimeout(resize, 500);
+  setTimeout(resize, 1500);
+  window.addEventListener('resize', resize);
+  try {
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(document.getElementById('m'));
+  } catch (e) { /* بلا */ }
+
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
 
   if (mode === 'jobs') {
