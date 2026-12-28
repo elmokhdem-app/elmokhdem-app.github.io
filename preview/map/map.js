@@ -23,10 +23,7 @@
     else if (window.parent !== window) window.parent.postMessage(s, '*');
   }
 
-  var homeMode = mode === 'home';
-  var map = L.map('m', homeMode
-    ? { zoomControl: false, attributionControl: true, dragging: true, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: true }
-    : { zoomControl: zoomControl, scrollWheelZoom: true }).setView([lat, lng], zoom);
+  var map = L.map('m', { zoomControl: zoomControl, scrollWheelZoom: true }).setView([lat, lng], zoom);
 
   // الإطار بيدخل بحجمه النهائي بعد أول رسم، فبنبلّغ ليفلت بحجمه الصح بدل ما يفضل مرسوم على مقاس صغير
   function resize() { try { map.invalidateSize(); } catch (e) { /* بلا */ } }
@@ -40,46 +37,7 @@
 
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
 
-  if (homeMode) {
-    var pins = cfg.pins || [];
-    var here = cfg.here !== false;
-    function send(m) { post(m); }
-    function el(p) {
-      var d = document.createElement('div');
-      d.className = 'pin' + (p.sel ? ' sel' : '');
-      var dot = document.createElement('span'); dot.className = 'dot';
-      var t = document.createElement('span'); t.textContent = p.label;
-      d.appendChild(dot); d.appendChild(t);
-      return d;
-    }
-    pins.forEach(function (p) {
-      if (!isFinite(p.lat) || !isFinite(p.lng)) return;
-      var icon = L.divIcon({ className: '', html: '', iconSize: [0, 0] });
-      var mk = L.marker([p.lat, p.lng], { icon: icon, interactive: true, keyboard: false });
-      var node = el(p);
-      mk.on('add', function () {
-        var px = mk._icon; if (!px) return;
-        px.style.pointerEvents = 'auto';
-        px.appendChild(node);
-        node.onclick = function () { send({ type: 'pin', id: p.id }); };
-      });
-      mk.addTo(map);
-    });
-    if (here) {
-      L.marker([lat, lng], {
-        icon: L.divIcon({ className: '', html: '<div class="here"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }),
-        interactive: false,
-      }).addTo(map);
-    }
-    window.addEventListener('message', function (ev) {
-      var m = ev.data;
-      try { if (typeof m === 'string') m = JSON.parse(m); } catch (e) { return; }
-      if (m && m.type === 'center' && typeof m.lat === 'number') {
-        map.setView([m.lat, m.lng], Math.max(map.getZoom(), 14));
-      }
-    });
-    post({ type: 'ready' });
-  } else if (mode === 'jobs') {
+  if (mode === 'jobs') {
     var layer = L.layerGroup().addTo(map);
     var meDot = null;
 
