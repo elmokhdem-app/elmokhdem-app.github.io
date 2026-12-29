@@ -1,0 +1,67 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>probe</title>
+<style>html,body{margin:0;height:100%;background:#fff;font-family:system-ui,sans-serif}
+#boot-skel{height:100%;display:flex;align-items:center;justify-content:center;color:#14293A}
+.fb-box{position:fixed;inset:auto 0 0 0;margin:auto;top:40%;width:min(340px,86vw);background:#fff;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.12);padding:20px;text-align:center}
+.fb-t{font-weight:800;font-size:17px;color:#14293A}.fb-s{font-size:13px;color:#5b6b78;margin:8px 0 14px}
+.fb-b{width:100%;height:46px;border:0;border-radius:14px;background:#0FB27C;color:#fff;font-size:15px;font-weight:700}
+</style></head><body>
+<div id="boot-skel">probe: the app never paints here</div>
+<div id="root"></div>
+<script>
+      (function () {
+        var el = document.getElementById('boot-skel');
+        if (!el) return;
+        var done = false, fb = null;
+        var MAX_SILENT = 2;
+        function count() { try { return Number(sessionStorage.getItem('bootRetry') || 0); } catch (e) { return 0; } }
+        function bump() { try { sessionStorage.setItem('bootRetry', String(count() + 1)); } catch (e) {} }
+        function clearCount() { try { sessionStorage.removeItem('bootRetry'); } catch (e) {} }
+        function hide() { if (done) return; done = true; clearCount(); if (el && el.parentNode) el.parentNode.removeChild(el); }
+        function painted() {
+          var root = document.getElementById('root');
+          if (!root || !root.children || !root.children.length) return false;
+          return (root.innerText || '').trim().length > 0 || !!root.querySelector('img,svg,canvas,iframe');
+        }
+        function watch() { if (painted()) { setTimeout(hide, 80); return; } requestAnimationFrame(watch); }
+        watch();
+        function retryInPlace() {
+          var go = function () {
+            var u = location.href.split('#')[0];
+            u += (u.indexOf('?') >= 0 ? '&' : '?') + 'r=' + Date.now();
+            location.replace(u);
+          };
+          var jobs = [];
+          try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); })); } catch (e) {}
+          try { if (window.caches && caches.keys) jobs.push(caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); })); } catch (e) {}
+          Promise.all(jobs).then(go, go);
+        }
+        function showCard() {
+          if (done || painted() || fb) return;
+          fb = document.createElement('div');
+          fb.id = 'boot-fail';
+          fb.innerHTML = '<div class="fb-box"><div class="fb-t">الصفحة مش بتفتح</div>' +
+            '<div class="fb-s">جرّبنا نفتحها كذا مرة. دوس الزرار وهنحاول تاني من غير ما تقفل الصفحة.</div>' +
+            '<button class="fb-b" type="button">حاول تاني</button></div>';
+          document.body.appendChild(fb);
+          fb.querySelector('.fb-b').addEventListener('click', function () {
+            this.disabled = true;
+            try { sessionStorage.removeItem('bootRetry'); } catch (e) {}
+            retryInPlace();
+          });
+        }
+        function silentRetry() {
+          if (done || painted() || fb) return;
+          if (count() >= MAX_SILENT) { showCard(); return; }
+          bump();
+          retryInPlace();
+        }
+        setTimeout(silentRetry, 6000);
+        setTimeout(function () { if (!done && !painted() && count() >= 1) silentRetry(); }, 14000);
+        window.addEventListener('error', function (e) {
+          var t = e && e.target;
+          if (t && t.tagName === 'SCRIPT' && !painted()) setTimeout(silentRetry, 600);
+        }, true);
+      })();
+    </script>
+</body></html>
